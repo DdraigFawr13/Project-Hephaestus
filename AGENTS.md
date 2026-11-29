@@ -14,7 +14,8 @@ Shared rules come from AI-Master-Instructions and load through CLAUDE.md (`.clau
 ## Local checks (run before pushing)
 
 - Every push: `node .claude/master/sync.mjs --check`.
-- Automata (`projects/02-automata/camwright`): `npm ci && npm run check` (typecheck and unit tests, under 10 s; measured 0.2 s of tests on 2026-11-29). Also `node ../../../.claude/skills/test-design/scripts/test-traps.mjs` from that folder.
+- Automata (`projects/02-automata/camwright`): `npm ci && npm run check` (typecheck and unit tests, under 10 s; measured 0.4 s of tests on 2026-11-29). Also `node ../../../.claude/skills/test-design/scripts/test-traps.mjs` from that folder. After changing core or `designs/p1.json`, run `npm run p1` to regenerate `pieces/p1/`.
+- Automata milestone check (once per milestone, not in CI, D-01): `python3 projects/02-automata/checks/m1_check.py`.
 
 ## What CI runs
 

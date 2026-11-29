@@ -1,0 +1,24 @@
+{
+  "name": "P1 single cam",
+  "source": "CHARTER.md AUT-FR-030; same motion as the M0 worked example (section 12, task 4)",
+  "baseRadius": 40,
+  "tipRadius": 3,
+  "stepDeg": 0.5,
+  "diagram": {
+    "segments": [
+      { "type": "rise", "law": "cycloidal", "spanDeg": 120, "lift": 20 },
+      { "type": "dwell", "spanDeg": 60 },
+      { "type": "return", "law": "cycloidal", "spanDeg": 120, "lift": 20 },
+      { "type": "dwell", "spanDeg": 60 }
+    ]
+  },
+  "plate": {
+    "thickness": 6,
+    "keying": { "kind": "d-flat", "diameter": 6, "flatDepth": 0.5 },
+    "printClearance": 0.2,
+    "marks": [
+      { "angleDeg": 0, "radius": 30, "diameter": 3 },
+      { "angleDeg": 90, "radius": 30, "diameter": 1.5 }
+    ]
+  }
+}

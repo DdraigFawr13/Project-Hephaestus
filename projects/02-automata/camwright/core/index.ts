@@ -2,3 +2,8 @@ export * from './motion.ts';
 export * from './profile.ts';
 export * from './checks.ts';
 export * from './svg.ts';
+export * from './shape.ts';
+export * from './triangulate.ts';
+export * from './plate.ts';
+export * from './stl.ts';
+export * from './template.ts';
