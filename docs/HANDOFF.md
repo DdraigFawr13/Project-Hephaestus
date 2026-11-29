@@ -4,7 +4,7 @@ Updated: 2026-11-29. A fresh session must be able to continue from this file alo
 
 ## Phase
 
-Automata M1 in progress: software merged in PR #19 (2026-11-29); physical builds waiting on Morgan. Set-up and Automata M0 merged (PR #1). Projects 01 and 03 have not started.
+Automata M1 in progress: software merged in PR #19 (2026-11-29). P1 is being redesigned as a three-motion dragon; its spec (`projects/02-automata/docs/specs/p1-dragon.md`) awaits Morgan's approval. Set-up and Automata M0 merged (PR #1). Projects 01 and 03 have not started.
 
 ## Plan map
 
@@ -12,18 +12,19 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 - ✔ Set-up: layout, charters, README, AGENTS/CLAUDE, traceability, decision stubs, shared rules `v5.3.0`, CI (PR #1).
 - ✔ Automata M0: math core, 22 tests, worked example (PR #1). D-01 decided 2026-11-29.
-- ▶ Automata M1: ✔ STL export (AUT-FR-026, FR-027), fit coupon, template (AUT-FR-023), P1 files, Python check (PR #19 merged). ○ Morgan prints, assembles and measures P1; ○ wooden P1. D-03 decided (pin tip).
+- ▶ Automata M1: ✔ STL export (AUT-FR-026, FR-027), fit coupon, template (AUT-FR-023), P1 files, Python check (PR #19 merged). ▶ P1 dragon spec and mock-up awaiting approval; ○ S1 lever check (AUT-FR-016, proposed); ○ S2 dragon parts; ○ Morgan prints, assembles and measures. Wooden P1 moves to M3 (proposed). D-03 decided (pin tip).
 - ○ Automata M2 to M4 per charter.
 - ○ PLC Process Bench M0 and Garden Sonification M0: when Morgan directs.
 
 ## Just done
 
+- 2026-11-29 P1 dragon spec written and checked by three fresh reviewers (two rounds, all findings fixed); approval page with animated mock-up: https://claude.ai/artifact/S1rXMBtEcrm2cdfdUVwgKf (collection `dragon-approval`).
 - 2026-11-29 Automata M1 software merged in [PR #19](https://github.com/DdraigFawr13/Project-Hephaestus/pull/19): STL plates, fit coupon, US Letter PDF template, P1 parts and build notes (`projects/02-automata/pieces/p1/README.md`), D-03 Accepted (pin tip), sun figure, Python check 15/15 (`projects/02-automata/docs/log/2026-11-29-m1-exports-and-p1-files.md`). 37 tests pass.
 - 2026-11-29 Set-up and Automata M0 on [PR #1](https://github.com/DdraigFawr13/Project-Hephaestus/pull/1), branch `claude/project-thread-ult1o3`. Worked example: `projects/02-automata/docs/log/2026-11-29-m0-worked-example.md`.
 
 ## Next
 
-1. Morgan prints the coupon, the P1 parts, assembles and measures (`pieces/p1/README.md` steps 1 to 4); log the numbers and photo per AUT-FR-033. Then the wooden P1 from the template. Tick issue #3 boxes as each closes.
+1. Read Morgan's answer on the dragon approval page (`ArtifactData` list, collection `dragon-approval`). On approval: spec Status Approved, then S1 in a fresh session (lever check plus the charter change, applied verbatim from the spec), then S2. The sun P1 is not printed.
 2. At M2: mock-up first, then choose plain TypeScript or a UI framework; add install support (manifest, offline cache).
 
 ## Open questions
@@ -32,6 +33,7 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 ## Decisions since the last plan update
 
+- 2026-11-29 Morgan (concepts form https://claude.ai/artifact/2HyuznkVrh1T6oyc6K1eKs): P1 becomes a dragon with flapping wings, nodding head and lifting tail; skip the sun P1; add lever checks to the tool. Charter change proposed in the spec, not applied.
 - 2026-11-29 Morgan, all projects: once the spec and mock-ups are approved, merge PRs when they are ready (checks green, no conflict) without asking again.
 - 2026-11-29 M1 form (https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA): PLA, Bambu Lab X1 Carbon, pin tip (D-03 Accepted), printed D-shaft, a figure that is "not just a plain disc" (now a sun).
 - 2026-11-29 Charter change for 3D-printed prototypes approved (PR #17 description); PR #17 merged.
