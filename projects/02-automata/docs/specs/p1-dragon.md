@@ -1,114 +1,217 @@
 # P1 dragon: a printed three-motion automaton and a lever check
 
 - **Status:** Draft
-- **Planned in:** M1 questions form https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA and concepts form https://claude.ai/artifact/2HyuznkVrh1T6oyc6K1eKs (answers 2026-11-29). **Decisions:** D-01, D-03; proposed charter change below.
+- **Planned in:** M1 questions form https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA, concepts form https://claude.ai/artifact/2HyuznkVrh1T6oyc6K1eKs, plan confirmed on a decision card (all 2026-11-29). **Decisions:** D-01, D-03; the charter change below is proposed, not approved.
 
 ## Problem
 
-Morgan (2026-11-29): "I want to make a more complicated automata for the prototype. I want at least a few types of motion maybe like flapping wings or something like that." On the concepts form Morgan chose concept 1 (one creature, three moving parts), a dragon, three motions, "Replace P1 with it", "Skip it and go straight to the new piece" (the sun P1), and "Add lever checks to the tool".
+Morgan (2026-11-29): "I want to make a more complicated automata for the prototype. I want at least a few types of motion maybe like flapping wings or something like that." On the concepts form Morgan chose concept 1 (one creature, three moving parts), a dragon, 3 motions, "Replace P1 with it", "Skip it and go straight to the new piece" (the sun P1) and "Add lever checks to the tool".
 
-Today P1 is a single cam lifting a sun. It shows one motion, and camwright cannot say how far a lever swings when a cam rod pushes it, so the wings, head and tail would be sized by guesswork.
+P1 today is one cam lifting a sun. It shows one motion. camwright cannot say how far a lever swings when a cam rod pushes it, so wings, head and tail would be sized by guesswork.
 
 ## Goals
 
-- A printed dragon on one hand-cranked shaft: wings flap 2 times per turn, head nods 2 times per turn with pauses, tail lifts once per turn. Three motion laws: simple harmonic, 3-4-5 polynomial, cycloidal.
-- Every cam passes the 30° pressure-angle check and has no undercut. Measured on the print: rod lift within ±0.5 mm of designed (O-2) and lever swing within ±3° of designed (assumption: ±3° is the tolerance; to confirm).
-- camwright computes a lever's swing and contact angle from a rod's lift, and flags a contact angle above a limit (default 30°).
-- Every part prints flat on the Bambu Lab X1 Carbon (256 x 256 mm bed) in PLA without supports.
+- A printed dragon on one hand-cranked shaft. The wings flap 2 times per turn, the head nods 2 times per turn with pauses, and the tail lifts once per turn. It uses three motion laws: simple harmonic, 3-4-5 polynomial and cycloidal.
+- Every cam passes the 30° pressure-angle check (AUT-FR-011) with no undercut (AUT-FR-012). Every lever passes the new 30° contact-angle check (AUT-FR-016). Both are enforced: `npm run p1` exits non-zero if any check fails.
+- Every lever is pushed on its heavy side, so gravity returns it and its rod onto the cam.
+- Measured on the print (AUT-FR-033): rod lift within ±0.5 mm of design (objective O-2), and lever swing within ±3° of design, read from the paper protractor in the template (assumption: ±3° is the tolerance).
+- Every part prints flat in PLA without supports on the Bambu Lab X1 Carbon (256 x 256 mm bed).
 
 ## Non-goals
 
-- Lever design in the browser tool UI (M2 shows the check, the screen is decided then).
-- Oscillating followers, linkage synthesis, force or strength analysis (charter section 3 stays out of scope).
-- The sun P1: not printed. Its files stay in `pieces/p1/` until S2 replaces them.
-- The wooden dragon: moves to M3 with P2 (proposed charter change).
+- Lever design or display in the browser tool. That waits for the M2 screen decision.
+- Oscillating-follower cams, linkage synthesis, force or strength analysis (charter section 3).
+- The sun P1. It is not printed, and S2 replaces its files.
+- The wooden dragon. It moves to M3 under the proposed charter change.
 
-## Proposed charter change (needs Morgan's explicit approval; CHARTER.md is not edited until then)
+## Proposed charter change (needs Morgan's explicit approval; CHARTER.md stays unedited until then)
 
-- Section 3, out of scope: "Linkage, crank-slider, and Geneva mechanism synthesis" stays. Add in scope: "Swing and contact-angle check of a pivoted lever pushed by a translating follower."
-- New **AUT-FR-016:** The tool **shall** compute, for a pivoted lever pushed by a translating follower at a horizontal distance from the pivot, the lever angle over the full revolution and the contact angle between rod and lever, and flag any contact angle above a configurable limit, with a default of 30°.
-- **AUT-FR-030 (P1)** becomes: "A dragon on one shaft with three cams: wings that flap, a head that nods and a tail that lifts, using at least 2 motion laws. A printed prototype **shall** be built from exported STL files; a wooden version **shall** be cut from the printed template at M3."
-- **M1** acceptance: STL export (FR-026, FR-027); lever check (FR-016); P1 dragon printed, assembled, rod lifts and lever swings measured and logged; D-03 recorded. The template (FR-023) stays verified in software; its hand-cut use moves to M3.
-- **M3** adds: wooden P1 dragon cut from the template.
+- **Section 3, in scope, add:** "Swing and contact-angle check of a pivoted lever pushed by a translating follower." Linkage synthesis stays out of scope.
+- **New AUT-FR-016:** "The tool **shall** compute, for a pivoted lever with a flat face pushed by the round top end of a translating follower, the lever angle and the contact angle over the full revolution, and flag any contact angle above a configurable limit, with a default of 30°."
+- **AUT-FR-030 (P1) becomes:** "A dragon on one shaft with three cams, with wings that flap, a head that nods and a tail that lifts, using at least 2 motion laws. A printed prototype **shall** be built from exported STL files. A wooden version **shall** be cut from the printed template at M3."
+- **M1 acceptance becomes:** STL export (FR-026, FR-027). Lever check (FR-016). P1 dragon printed and assembled, with rod lifts and lever swings measured and logged. D-03 recorded. The template (FR-023) stays verified in software; its hand-cut use moves to M3.
+- **M3 adds:** the wooden P1 dragon, cut from the template.
+- **Cost of this change:** the hand-cut template check waits until M3. Morgan has been told.
 
 ## Journeys and checks
 
-### J1 Lever check
+### J1 Lever check (S1)
 
-- **Given** a diagram, a cam and a lever (pivot height above the rod's lowest contact point, horizontal distance a from rod axis to pivot)
-- **When** `leverMotion(...)` runs
-- **Then** it returns the lever angle and contact angle at each sample, the swing, and flags samples above the limit. **Check:** `tests/lever.test.ts`: hand values (rod at the pivot height gives 0°; lift equal to a gives 45°; a 10 mm lift centred on the pivot with a = 12 mm gives ±22.62°), limit flagging, default 30°.
+- **Given** a cam profile, the shaft height and a lever
+- **When** `leverMotion(profile, shaftZ, lever)` runs
+- **Then** it returns the lever angle at every profile sample, the swing, the largest contact angle and the samples over the limit.
+- **Check:** `tests/lever.test.ts`, which must fail before S1. It covers these hand values:
+  - With `faceOffset + topRadius = 0`: the rod top centre at the pivot height gives 0°, and 10 mm above the pivot with a = 10 mm gives 45°.
+  - With k = 7 mm: the rod top centre 7 mm below the pivot gives 0°.
+  - A limit of 20° flags a 22° sample, and the default limit is 30°.
+  - `centredRodLength` makes the largest and smallest lever angles equal and opposite, within 0.01°.
 
-### J2 Dragon files
+### J2 Dragon files (S2)
 
-- **Given** `designs/p1-dragon.json`
+- **Given** the new `designs/p1.json`
 - **When** `npm run p1` runs
-- **Then** it writes watertight STLs for every part, the three cam checks pass, the three lever checks pass, and an assembly drawing at 0°, 90° and 180°. **Check:** `tests/p1.test.ts` (clearances, bed fit, watertight) and the script's output.
+- **Then** it does all of the following:
+  - empties `pieces/p1/print/` and `pieces/p1/template/`, then writes the parts list below as watertight STLs;
+  - prints a cam table and a lever table;
+  - exits with code 1 if any cam or lever check fails;
+  - writes an assembly drawing at shaft angles 0°, 60° and 120°.
+- **Check:** `tests/p1.test.ts` (rewritten), which must fail before S2. It asserts every clearance in the Design table, a 256 mm bed fit, watertight parts, and every cam and lever check passing.
 
-### J3 Independent check
+### J3 Independent check (S2)
 
-- **When** `python3 projects/02-automata/checks/m1_check.py` runs
-- **Then** it recomputes the three cams and the lever angles from the formulas and matches the STL outlines within 0.001 mm and the lever swings within 0.01°.
+- **When** `python3 projects/02-automata/checks/m1_check.py` runs (rewritten in S2; fails now because `cam-head.stl` does not exist)
+- **Then** it does two things:
+  - recomputes the three cam outlines from the charter formulas and matches each STL within 0.001 mm;
+  - recomputes the lever angles from the formula in Design and matches the lever table that `npm run p1` writes to `pieces/p1/levers.json`, within 0.01°.
 
 ## Decisions
 
-- Concept 1, a dragon, three motions (concepts form, 2026-11-29).
-- Pin tip, 3 mm radius, on every rod (D-03).
-- Lever model: the rod tip pushes a flat face on the lever; contact angle equals the lever angle from horizontal (assumption to confirm in review).
+- Concept 1, a dragon with three motions (concepts form, 2026-11-29).
+- Pin tip of 3 mm radius on every rod's cam end (D-03). Every rod's top end is also round, with a 3 mm radius.
+- Each rod pushes its lever on the heavy side of the pivot, so gravity is the return for lever and rod (critic finding, 2026-11-29).
+- Lever model as in Design: a flat lever face, offset from the pivot, touched by a round rod end. The contact angle equals the lever angle.
+- Cams are keyed to one D-shaft at phases 0° (wings), 45° (head) and 90° (tail). The phases are an assumption chosen for visual variety.
 
 ## Alternatives rejected
 
-- **Concept 2 (scene)** and **concept 3 (flying bird)**: Morgan chose concept 1.
-- **Keep the sun P1 as a first print**: Morgan chose to skip it. Risk: the frame, fit and measuring method are first tested on a bigger build.
-- **Size levers by hand without a tool check**: Morgan chose the tool check.
+- **Concept 2 (scene) and concept 3 (flying bird):** Morgan chose concept 1.
+- **Make the dragon P2 and keep P1 as the sun** (recommended on the form; the critic recommended it again): Morgan chose "Replace P1 with it". It would fail Morgan's ask for a complex prototype now.
+- **Print the sun P1 first:** Morgan chose to skip it. The staged assembly in Design (tail first) is the mitigation.
+- **Lever sizing in a script instead of `core/`:** Morgan chose "Add lever checks to the tool".
+- **Wing tongues inboard of the hinge** (first draft): rejected, because gravity on the wing would lift the tongue off the rod and nothing would return it.
 
 ## Risks
 
-- Friction in three guides and three pivots stalls the crank → pressure angles all ≤ 24°; 0.2 mm clearances set from the coupon; filament pins in 2.0 mm holes.
-- Gravity return: the wings and tail must be heavy enough to fall back onto their rods (not measured) → measure on the print; add a rubber band if needed (assumption).
-- Wing tongues are 3 mm plates and may flex → 3 mm thickness is an assumption; check on the print.
+- Friction in three guides and five pivots stalls the crank. Mitigations:
+  - the largest pressure angle is 24.2° and the largest contact angle 20.6°;
+  - the coupon sets the clearances first;
+  - each lever's weight presses its rod onto its cam.
+  - Rubber-band hooks are not built in (assumption: they are not needed; revisit after the tail-first stage).
+- The rods are light, about 3 g by estimate (not measured), and may not fall in the guides. Mitigations: the lever weight on top, and the staged assembly shows this before the full build.
+- The 146 mm printed D-shaft could flex. It prints lying on its flat, so layer lines run along it. Fallback: a 6 mm steel D-shaft, which needs ordering.
 
 ## Design
 
-Assembly coordinates (mm): base top z = 0, shaft along y at z = 66, cams centred at x = 0.
+Assembly coordinates (mm):
+- base top at z = 0;
+- shaft along y at z = 45;
+- cams centred on x = 0, at y = −40 (head), 0 (wings) and +40 (tail);
+- the crank on the +y end. Plate thickness is 6 mm unless stated.
 
-| Motion | Cam y | Law and timing | Base circle | Lift | Max pressure angle | Lever arm a | Swing |
-|---|---|---|---|---|---|---|---|
-| Head nod | −40 | 3-4-5: rise 40°, dwell 60°, return 40°, dwell 40°, twice | 30 mm | 6 mm | 24.2° | 10 mm | 33.4° |
-| Wing flap | 0 | Simple harmonic: rise 90°, return 90°, twice | 25 mm | 10 mm | 17.0° | 12 mm | 45.2° |
-| Tail lift | +40 | Cycloidal: rise 150°, dwell 30°, return 150°, dwell 30° | 25 mm | 12 mm | 15.3° | 15 mm | 43.6° |
+**Lever model (core/lever.ts):**
+- Inputs:
+  - pivot P, at a horizontal distance a from the rod axis, on the lever's heavy side;
+  - the lever's flat face, a distance `faceOffset` (e) below P;
+  - the rod's round top end, radius `topRadius` (r), centre C;
+  - w = C.z − P.z, and k = e + r.
+- Lever angle φ solves w·cos φ − a·sin φ = −k. Take φ = acos(−k / √(a² + w²)) − atan2(a, w), in degrees, positive when the heavy end rises.
+- Contact angle = |φ|.
+- C.z = shaftZ + pitchRadius(θ) + rodLength, where rodLength runs from the cam-end tip centre to the top-end centre.
 
-Values from camwright on 2026-11-29 (tip radius 3 mm); the head cam has concave parts with a smallest radius of 33.3 mm, larger than the 3 mm tip. Swings assume the pivot is level with the rod's mid-lift contact point.
+**Signatures:**
 
-- **Frame:** base 100 x 140 mm; two end uprights at y = ±56 with the shaft running holes; two guide plates spanning the uprights, each with three square follower holes at y = −40, 0, +40; three P1-style follower bars with pin tips.
-- **Body:** two 6 mm side plates (dragon silhouette in the y-z plane) at x = ±(3.2 to 9.2), joined by spacer blocks, legs tabbed into the upper guide plate. The rods and levers run in the 6.4 mm gap between them.
-- **Head and tail:** 6 mm lever plates in the gap, on 1.75 mm filament pins through 2.0 mm holes in both side plates.
-- **Wings:** 3 mm plates hinged on y-axis pins on brackets at the body's top edges; each wing has a root tongue reaching over the gap. The wing rod has a T-cap that lifts both tongues.
-- **Code:** `core/lever.ts` (new, pure), `scripts/p1-parts.ts` (replace sun parts with dragon parts), `scripts/p1.ts`, `designs/p1-dragon.json`. Reuse `core/stl.ts`, `core/plate.ts`, `core/template.ts` unchanged.
+```ts
+export const DEFAULT_LEVER_CONTACT_LIMIT_DEG = 30;
+export interface Lever { a: number; pivotZ: number; faceOffset: number; topRadius: number; rodLength: number; limitDeg?: number }
+export interface LeverReport { angleDeg: number[]; minDeg: number; maxDeg: number; swingDeg: number; maxContactDeg: number; overLimitDeg: number[]; ok: boolean }
+export function leverMotion(profile: CamProfile, shaftZ: number, lever: Lever): LeverReport
+export function centredRodLength(profile: CamProfile, shaftZ: number, lever: Omit<Lever, 'rodLength'>): number // bisection to 0.001 mm
+```
+
+"Over the limit" means |φ| > limit, the same as `checkPressureAngle`. `leverMotion` throws a RangeError if a ≤ 0 or if √(a² + w²) < k at any sample.
+
+**The three motions** (camwright, 2026-11-29, tip radius 3 mm, rod length centred):
+
+| Motion | Cam y, phase | Law and timing (per 360°) | Base circle | Lift | Max pressure angle | a | e | Pivot z | Rod length | Lever angle |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Head nod | −40, 45° | 3-4-5: (rise 40°, dwell 60°, return 40°, dwell 40°) x 2 | 30 | 6 | 24.2° | 10 | 4 | 150 | 61.7 | ±16.7° |
+| Wing flap | 0, 0° | Simple harmonic: (rise 90°, return 90°) x 2 | 25 | 8 | 14.1° | 11 | 3 | 168 | 84.6 | ±20.0° |
+| Tail lift | +40, 90° | Cycloidal: rise 150°, dwell 30°, return 150°, dwell 30° | 25 | 12 | 15.3° | 16 | 4 | 145 | 58.5 | ±20.6° |
+
+The head cam has concave parts. Their smallest radius is 33.3 mm, larger than the 3 mm tip.
+
+**Parts** (STL name, count, plane, key sizes):
+
+- **Frame**
+  - `base` x1: x-y plane, 100 x 140.
+  - `upright-x2`: x-z plane, at y = ±(60 to 66).
+    - Shaft running hole 6.5 + 2c at z = 45.
+    - Slots for the guide tabs.
+    - Two tabs into the base.
+  - `guide-x2`: x-y plane, x ±15, y ±60 plus 6 mm tabs into the uprights.
+    - Lower guide at z 88 to 94, upper at z 114 to 120.
+    - Square holes (6 + 2c) at y = −40, 0, +40.
+    - The upper guide also has the body leg slots.
+- **Shaft line**
+  - `shaft`: D-shaft, 146 long, printed on its flat.
+  - `cam-head`, `cam-wings`, `cam-tail`: D-bores; outline turned by −phase about the shaft centre. The test: at shaft angle = phase, the rod sits on the cam's θ = 0.
+  - `spacer-17-x2` and `spacer-34-x2`: rings Ø12 with a D-bore, printed standing. They fill y −60 to −43, −37 to −3, 3 to 37 and 43 to 60.
+  - `crank`, `collar`, `handle`: as now.
+- **Rods**
+  - `rod-head` and `rod-tail`: 6 x 6 bars with both ends rounded (r = 3) in the y-z plane.
+  - `rod-wings`: a bar in the x-z plane with a T-cap 40 wide on top. The cap ends are rounded (r = 3) with centres at x = ±17, so a = 11 from each wing hinge at x = ±6.
+- **Body**
+  - `body-side-x2`: dragon silhouette in the y-z plane, y −34 to +34, z 120 to 162, at x = ±(3.2 to 9.2). Legs with tabs into the upper guide at y = ±20. Pivot holes Ø2.0 + 2c at (y −30, z 150) and (y +30, z 145).
+  - `body-spacer-x2`: 6.4 x 10 x 10 blocks at y = ±20, z 125 to 135.
+- **Levers**
+  - `head`: lever plate in the gap, pivot at y −30. The head and jaw extend forward over the head rod; the rod touches the underside at a = 10.
+  - `tail`: lever plate in the gap, pivot at y +30, extending back; the rod touches it at a = 16.
+- **Wings**
+  - `wing-x2`: 4 mm plates in the x-y plane, glued to `wing-knuckle-x4`. The knuckles are x-z profile blocks 6 mm along y with a Ø2.0 + 2c hole along y.
+  - `hinge-bracket-x2`: x-z blocks glued on the body top at x = ±6, carrying the y-axis pins at z = 168.
+  - The wing underside is e = 3 below the pin. The T-cap ends push it at a = 11, outboard of the hinge.
+- **Pins:** 1.75 mm PLA filament, cut to length, a press fit in the levers and a running fit in the body (assumption; the coupon tests it).
+- **Coupon:** the existing rows, plus four pin holes at Ø1.9, 2.0, 2.1 and 2.2 mm, and a 6.4 mm gap slot.
+
+**Assembly order (staged):**
+1. Print the coupon.
+2. Build the frame with the shaft, the tail cam and the tail rod, and check that the rod falls and lifts.
+3. Add the body and the tail lever.
+4. Add the head.
+5. Add the wings.
+
+**Code:**
+- `core/lever.ts` (new, pure) and its export in `core/index.ts`.
+- `core/plate.ts`: a `phaseDeg` option on `camPlate`.
+- `scripts/p1-parts.ts` and `scripts/p1.ts`: the dragon parts replace the sun parts.
+- `designs/p1.json` is replaced with this schema: `{ name, tipRadius, shaftZ, plate: { thickness, keying, printClearance }, cams: [{ name, y, phaseDeg, baseRadius, diagram, lever: { a, pivotZ, faceOffset, topRadius } }] }`.
+- `core/stl.ts` and `core/template.ts` are reused unchanged.
 
 ## Slices
 
 ### S1 Lever check (AUT-FR-016)
 
-- **Morgan tries:** reads the lever table that `npm run p1` prints for the three dragon levers.
+- **Morgan tries:** nothing on the phone. The PR shows `tests/lever.test.ts` passing, and the hand values are in the PR description.
 - **Checks that fail now:** J1.
-- **Files:** `core/lever.ts`: lever angle, contact angle, swing, flags. `core/index.ts`: export. `tests/lever.test.ts`. `docs/traceability.md`: FR-016 row (after the charter change).
-- **Waits on:** Morgan's approval of the charter change.
+- **Files:**
+  - `core/lever.ts`, plus its export in `core/index.ts`.
+  - `tests/lever.test.ts`.
+  - `docs/traceability.md`: the FR-016 row.
+  - `CHARTER.md`: the approved change, applied verbatim.
+- **Waits on:** Morgan's approval of the charter change and this spec.
 
 ### S2 Dragon parts and files
 
-- **Morgan tries:** opens the assembly drawing and the STL files on the phone; prints them.
+- **Morgan tries:** opens the assembly picture and the STL list, prints the coupon, then follows the staged assembly.
 - **Checks that fail now:** J2, J3.
-- **Files:** `designs/p1-dragon.json`; `scripts/p1-parts.ts` and `scripts/p1.ts` (dragon parts replace the sun parts); `tests/p1.test.ts`; `checks/m1_check.py`; `pieces/p1/` regenerated and README rewritten.
+- **Files:**
+  - `core/plate.ts` (`phaseDeg`) and its test in `tests/export.test.ts`.
+  - `designs/p1.json`.
+  - `scripts/p1-parts.ts`, `scripts/p1.ts`.
+  - `tests/p1.test.ts`.
+  - `checks/m1_check.py`.
+  - `pieces/p1/` regenerated, with the README rewritten.
+  - `docs/traceability.md`: the FR-030 row.
+  - `docs/log/` entry.
 - **Waits on:** S1, and Morgan's approval of the mock-up.
 
 ## Verification
 
-- Every push: `cd projects/02-automata/camwright && npm ci && npm run check`, and `node .claude/master/sync.mjs --check`.
-- End to end: Morgan prints and assembles; measured rod lifts and lever swings logged per AUT-FR-033.
+- Every push: `cd projects/02-automata/camwright && npm ci && npm run check`, and `node .claude/master/sync.mjs --check` (the master drift check, AGENTS.md).
+- Once for the milestone: `python3 projects/02-automata/checks/m1_check.py`.
+- End to end: Morgan prints and assembles, and the measured rod lifts and lever swings are logged per AUT-FR-033.
 
 ## Open questions
 
-- Wooden dragon at M3 (default) or never?
 - Lever swing tolerance on the print: ±3° (assumption).
-- Hinge pins: 1.75 mm filament (default) or steel pins?
+- The phases 0°, 45° and 90° are an assumption; the mock-up shows them.
