@@ -2,6 +2,8 @@
 
 One crank turns three cams. The wings flap 2 times per turn, the head nods 2 times per turn with pauses, and the tail lifts once per turn (AUT-FR-030). Spec: `docs/specs/p1-dragon.md`. Design: `designs/p1.json`. Regenerate every file here with `cd camwright && npm run p1`.
 
+To model it in CAD or Blender, give an assistant [CAD-PROMPT.md](CAD-PROMPT.md).
+
 ![Assembly: side and front views at shaft angles 0°, 60° and 120°](p1-assembly.svg)
 
 ## Safety
