@@ -22,7 +22,7 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 ## Next
 
-1. Start Automata M1 in a fresh session once Morgan approves. Morgan (2026-11-29): the first prototypes will be 3D printed. PR #17 proposes the charter change (STL export AUT-FR-026/027, print safety AUT-SR-006, M1 adds a printed P1 prototype); apply it to CHARTER.md and traceability only after Morgan approves. Then M1: STL export, printed P1, template (AUT-FR-023), wooden P1, D-03. Run the independent Python check on M1's worked example and log it.
+1. Start Automata M1 in a fresh session once Morgan approves. Morgan (2026-11-29): the first prototypes will be 3D printed. Morgan approved the charter change proposed in PR #17 (decision card, 2026-11-29); it is applied in the next PR (STL export AUT-FR-026/027, print safety AUT-SR-006, M1 adds a printed P1 prototype). Then M1: STL export, printed P1, template (AUT-FR-023), wooden P1, D-03. Run the independent Python check on M1's worked example and log it.
 2. At M2: mock-up first, then choose plain TypeScript or a UI framework; add install support (manifest, offline cache).
 
 ## Open questions
