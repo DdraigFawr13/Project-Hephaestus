@@ -18,10 +18,10 @@ test('P1: the cam turns clear of the base and the lower guide', () => {
   assert.ok(P.LOWER_GUIDE_Z - (P.SHAFT_Z + maxR) >= 5, 'cam clears the lower guide');
 });
 
-test('P1: the follower tip stays below the lower guide and the disc stays above the upper guide', () => {
+test('P1: the follower tip stays below the lower guide and the sun figure stays above the upper guide', () => {
   const tipBottomHighest = P.SHAFT_Z + Math.max(...pitch) - P.TIP_R;
   assert.ok(P.LOWER_GUIDE_Z - tipBottomHighest >= 5, `gap ${P.LOWER_GUIDE_Z - tipBottomHighest}`);
-  const discBottomLowest = P.SHAFT_Z + Math.min(...pitch) + P.DISC_CENTRE - Math.sqrt(P.DISC_R ** 2 - (P.BAR / 2) ** 2);
+  const discBottomLowest = P.SHAFT_Z + Math.min(...pitch) + P.figureBottom();
   assert.ok(discBottomLowest - (P.UPPER_GUIDE_Z + P.T) >= 5, `gap ${discBottomLowest - (P.UPPER_GUIDE_Z + P.T)}`);
 });
 

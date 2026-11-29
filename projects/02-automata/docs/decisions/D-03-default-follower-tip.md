@@ -1,8 +1,8 @@
 # D-03: Default follower tip
 
-- **Status:** Proposed (2026-11-29). Awaiting Morgan's answer on the M1 questions form: https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA
+- **Status:** Accepted (2026-11-29, Morgan, M1 questions form: https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA)
 - **Due:** M1
-- **Date decided:** not decided
+- **Date decided:** 2026-11-29
 
 ## Context
 
@@ -31,4 +31,4 @@ From CHARTER.md section 7. Depends on what builds reliably in printed prototypes
 
 ## Decision
 
-Not decided. Applied as the default in M1 (`designs/p1.json`, `tipRadius: 3`) until Morgan answers.
+(a) Pin tip, radius 3 mm, is the default follower tip. Applied in `designs/p1.json` (`tipRadius: 3`). Revisit if the printed P1 binds or wears at the tip.

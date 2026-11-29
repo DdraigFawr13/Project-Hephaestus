@@ -25,8 +25,12 @@ export const UPRIGHT_TOP = SHAFT_Z + 104;
 export const UPRIGHT_HALF_W = 20;
 export const GUIDE_TAB_HALF_W = 8;
 export const FOLLOWER_BAR_LENGTH = 70; // tip centre to where the disc starts
-export const DISC_R = 15;
-export const DISC_CENTRE = FOLLOWER_BAR_LENGTH + 12; // above the tip centre
+// The figure is a sun (Morgan, 2026-11-29: "simple but not just a plain disc"): it rises
+// and sets once per crank turn. Rays alternate between SUN_R and SUN_INNER_R.
+export const SUN_R = 18;
+export const SUN_INNER_R = 13;
+export const SUN_RAYS = 10;
+export const SUN_CENTRE = FOLLOWER_BAR_LENGTH + 12; // above the tip centre
 export const SHAFT_LENGTH = 36;
 export const CRANK_THROW = 35;
 export const HANDLE = { diameter: 6, length: 25 };
@@ -94,15 +98,51 @@ export function guide(c: number): Shape {
   return { outer, holes: [square(BAR / 2 + c)] };
 }
 
+/** Sun outline, counter-clockwise, with a valley (not a ray) pointing straight down. */
+function sunOutline(): Loop {
+  const pts: Loop = [];
+  for (let i = 0; i < 2 * SUN_RAYS; i++) {
+    const a = -Math.PI / 2 + (Math.PI * i) / SUN_RAYS;
+    const r = i % 2 === 0 ? SUN_INNER_R : SUN_R;
+    pts.push({ x: r * Math.cos(a), y: SUN_CENTRE + r * Math.sin(a) });
+  }
+  return pts;
+}
+
+/** Where the outline first crosses the vertical line x = xLine below the sun's centre. */
+function crossing(loop: Loop, xLine: number): { index: number; at: { x: number; y: number } } {
+  for (let i = 0; i < loop.length; i++) {
+    const p = loop[i];
+    const q = loop[(i + 1) % loop.length];
+    if ((p.x - xLine) * (q.x - xLine) <= 0 && p.x !== q.x && Math.min(p.y, q.y) < SUN_CENTRE) {
+      const t = (xLine - p.x) / (q.x - p.x);
+      return { index: i, at: { x: xLine, y: p.y + t * (q.y - p.y) } };
+    }
+  }
+  throw new Error(`The sun outline never crosses x = ${xLine}.`);
+}
+
+/** Height above the tip centre where the bar meets the sun: the figure's lowest edge outside the bar. */
+export function figureBottom(): number {
+  const sun = sunOutline();
+  return Math.min(crossing(sun, BAR / 2).at.y, crossing(sun, -BAR / 2).at.y);
+}
+
 export function follower(): Shape {
   const r = BAR / 2;
-  const meet = Math.sqrt(DISC_R ** 2 - r ** 2); // where the bar's sides meet the disc
-  const a = Math.atan2(-meet, r);
-  const outer: Loop = [
-    ...arc(0, 0, TIP_R, Math.PI, 2 * Math.PI), // rounded tip, centre at the origin
-    ...arc(0, DISC_CENTRE, DISC_R, a, Math.PI - a),
-  ];
-  return { outer, holes: [] };
+  const sun = sunOutline();
+  const right = crossing(sun, r);
+  const left = crossing(sun, -r);
+  // Rounded tip (centre at the origin), up the bar's right side, round the sun to the left side.
+  const outer: Loop = [...arc(0, 0, TIP_R, Math.PI, 2 * Math.PI), right.at];
+  for (let i = right.index + 1; ; i = (i + 1) % sun.length) {
+    outer.push(sun[i % sun.length]);
+    if (i % sun.length === left.index) break;
+  }
+  outer.push(left.at);
+  // Face: two eyes and a smile, all through-holes.
+  const smile: Loop = [...arc(0, SUN_CENTRE, 8, (200 * Math.PI) / 180, (340 * Math.PI) / 180), ...arc(0, SUN_CENTRE, 6, (340 * Math.PI) / 180, (200 * Math.PI) / 180)];
+  return { outer, holes: [circle(1.8, -4.5, SUN_CENTRE + 3), circle(1.8, 4.5, SUN_CENTRE + 3), smile] };
 }
 
 export function base(c: number): Shape {
@@ -222,7 +262,7 @@ export function assemblySvg(o: P1Options, anglesDeg: number[]): string {
   const camYs = cam.outer.map((p) => p.y); // cam at 0°: its own frame
   out.push(box(-T / 2, SHAFT_Z + Math.min(...camYs), T / 2, SHAFT_Z + Math.max(...camYs), ox, solid('#e8a33d')));
   const lowTip = SHAFT_Z + o.profile.samples[0].pitchRadius;
-  out.push(box(-T / 2, lowTip - TIP_R, T / 2, lowTip + DISC_CENTRE + DISC_R, ox, solid('#5b8bd9')));
+  out.push(box(-T / 2, lowTip - TIP_R, T / 2, lowTip + SUN_CENTRE + SUN_R, ox, solid('#5b8bd9')));
   for (const z of [LOWER_GUIDE_Z, UPPER_GUIDE_Z]) out.push(box(-h - T, z, h + T, z + T, ox, solid('#9fbf8f')));
   out.push(label(ox, 'Side, crank at the front'));
   return [

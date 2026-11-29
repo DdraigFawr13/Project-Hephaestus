@@ -20,21 +20,21 @@ Files: `print/fit-coupon.stl` (4 mm plate) and `print/fit-coupon-peg.stl` (15 mm
 
 ## 2. Print the parts
 
-Assumed: PLA, 0.2 mm layers, 3 walls, 20% infill, no supports (assumptions; not yet confirmed by Morgan). Every plate prints flat as exported.
+Material: PLA (Morgan, 2026-11-29; PETG also works, but recheck the fit with the coupon). Printer: Bambu Lab X1 Carbon, 256 x 256 mm bed, so every part fits as exported. Slicer settings are suggestions, not tested: 0.2 mm layers, 3 walls, 20% infill, no supports. Every plate prints flat as exported.
 
 | File | Print | What it is |
 |---|---|---|
 | `print/cam.stl` | 1 | Cam, 6 mm, D-bore. Big hole = 0°, small hole = 90° |
 | `print/upright-x2.stl` | 2 | Frame sides, 40 x 176 mm |
 | `print/guide-x2.stl` | 2 | Follower guides |
-| `print/follower.stl` | 1 | Follower bar with pin tip and disc for the figure |
+| `print/follower.stl` | 1 | Follower bar with pin tip (D-03) and the figure: a sun with a face, which rises and sets |
 | `print/base.stl` | 1 | Base, 100 x 80 mm |
 | `print/crank.stl` | 1 | Crank arm, D-bore |
 | `print/collar.stl` | 1 | Stops the shaft sliding out, D-bore |
 | `print/handle.stl` | 1 | Handle peg, 6 x 25 mm (prints standing up) |
 | `print/shaft.stl` | 1 | D-shaft, 36 mm, prints lying on its flat |
 
-The longest part is the upright, 176 mm. On a bed smaller than 180 x 180 mm, turn it diagonally.
+The longest part is the upright, 176 mm.
 
 ## 3. Assemble
 
@@ -47,7 +47,7 @@ The longest part is the upright, 176 mm. On a bed smaller than 180 x 180 mm, tur
 ## 4. Measure (AUT-FR-033, objective O-2)
 
 1. Print `template/p1-template.pdf` page 2 at 100% and check the scale bar measures 50 mm. Cut out the angle dial and stick it to the front upright behind the crank, 0 at the top.
-2. With the big cam hole up and the crank on 0, measure the height of the top of the disc above the base. Call it H0.
+2. With the big cam hole up and the crank on 0, measure the height of the top of the sun above the base. Call it H0.
 3. Turn the crank anticlockwise (seen from the front) to each 30° mark. The small hole should come to the top a quarter turn after the big one; if it comes from the other side, the cam is in back to front. Measure the height H, and log lift = H − H0.
 
 | Dial | Designed lift (mm) | Measured lift (mm) | Difference (mm) |
@@ -69,7 +69,7 @@ O-2's target is within ±0.5 mm. Send the numbers and a photo; they go in a date
 
 ## 5. Wooden P1
 
-Print `template/p1-template.pdf` (2 pages, US Letter) at 100% and check each page's 50 mm bar. Glue the paper to 6 mm birch plywood, cut on the lines, drill at the crosses: 6.5 mm for the shaft holes in the uprights, 6 mm for the cam, crank and collar (sand or file the flat, or glue to a 6 mm dowel). Shaft and handle: 6 mm hardwood dowel (charter section 5). Assemble as above.
+Print `template/p1-template.pdf` (3 pages, US Letter) at 100% and check each page's 50 mm bar. Glue the paper to 6 mm birch plywood, cut on the lines, drill at the crosses: 6.5 mm for the shaft holes in the uprights, 6 mm for the cam, crank and collar (sand or file the flat, or glue to a 6 mm dowel). Shaft and handle: 6 mm hardwood dowel (charter section 5). Assemble as above.
 
 ## Bill of materials
 
