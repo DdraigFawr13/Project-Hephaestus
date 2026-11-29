@@ -4,7 +4,7 @@
 
 ## Inputs
 
-- Design: `designs/p1.json`. Same motion as the M0 worked example: base circle 40 mm, cycloidal rise 20 mm over 120°, dwell 60°, cycloidal return over 120°, dwell 60°. Tip radius 3 mm (pin tip, D-03 Proposed).
+- Design: `designs/p1.json`. Same motion as the M0 worked example: base circle 40 mm, cycloidal rise 20 mm over 120°, dwell 60°, cycloidal return over 120°, dwell 60°. Tip radius 3 mm (pin tip, D-03 Accepted 2026-11-29).
 - Plate: 6 mm, D-flat bore for a 6 mm shaft with a 0.5 mm flat (assumption), 0.2 mm print clearance per side (charter default, assumption until the coupon is printed). Marks: 3 mm hole at 0°, 1.5 mm hole at 90°, both on a 30 mm radius.
 - Morgan's answers on the M1 questions form (https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA), 2026-11-29: PLA ("PLA or petg work fine"), Bambu Lab X1 Carbon (256 x 256 mm bed), pin tip, printed D-shaft. Figure: "Make it something simple but not just a plain disc that is boring"; made a 10-ray sun with two eye holes and a smile slot.
 
