@@ -20,6 +20,8 @@ One row per requirement in `CHARTER.md`. A requirement closes only with evidence
 | AUT-FR-023 | The tool shall produce a printable template for US Letter paper with a 50 mm scale-check bar, for hand cutting. |  |  | Open |
 | AUT-FR-024 | The tool shall save and load a complete design as a JSON file. |  |  | Open |
 | AUT-FR-025 | The tool shall support at least 4 cams on one shaft, each with its own diagram and phase offset, previewed together. |  |  | Open |
+| AUT-FR-026 | The tool shall export each cam as an STL file of its outline extruded to a configurable thickness, with a default of 6 mm, including the shaft bore and keying feature, at 1:1 scale in millimeters. |  |  | Open |
+| AUT-FR-027 | STL exports shall apply a configurable fit clearance to the bore and keying feature, with a default of 0.2 mm (assumption, to be set from a printed test coupon). |  |  | Open |
 | AUT-NFR-001 | The tool shall run entirely in the browser with no server component. |  |  | Open |
 | AUT-NFR-002 | The mathematics shall live in a pure library with no user-interface dependencies and with unit tests. | Inspection | `camwright/core/` imports only its own modules; no UI code | Verified (M0) |
 | AUT-NFR-003 | The unit tests shall include analytical checks for each motion law, including: displacement equals half the lift at the segment midpoint, and velocity equals 0 at both segment ends for cycloidal and 3-4-5 polynomial laws. | Automated test | `camwright/tests/motion.test.ts`: midpoint h/2 for all laws; v = 0 and a = 0 at both ends for cycloidal and 3-4-5 | Verified |
@@ -33,3 +35,4 @@ One row per requirement in `CHARTER.md`. A requirement closes only with evidence
 | AUT-SR-003 | Laser cutting shall use an interlocked enclosure with fume extraction, operated per ANSI Z136.1. Only known laser-safe materials shall be cut. PVC and vinyl shall not be cut, since they release chlorine compounds. |  |  | Open |
 | AUT-SR-004 | A piece given to a child shall have no detachable small parts and a non-toxic finish. A piece offered for sale as a toy shall meet ASTM F963. |  |  | Open |
 | AUT-SR-005 | The tool shall state that its checks are kinematic design aids and not a strength or safety analysis. | Inspection | `CHECK_NOTICE` in `camwright/core/checks.ts`, printed by `npm run example` | Partial: shown in the UI at M2 |
+| AUT-SR-006 | 3D printing shall be done in a ventilated space and supervised per the printer manufacturer's instructions. Printed parts shall be handled only after the bed and nozzle have cooled. |  |  | Open |

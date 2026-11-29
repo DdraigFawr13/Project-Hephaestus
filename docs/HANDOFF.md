@@ -12,7 +12,7 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 - ✔ Set-up: layout, charters, README, AGENTS/CLAUDE, traceability, decision stubs, shared rules `v5.3.0`, CI (PR #1).
 - ✔ Automata M0: math core, 22 tests, worked example (PR #1). D-01 decided 2026-11-29.
-- ○ Automata M1: printable template (AUT-FR-023), P1 built by hand, D-03. Fresh session after approval.
+- ○ Automata M1 (charter as changed 2026-11-29): STL export (AUT-FR-026, FR-027), P1 printed prototype and measured, printable template (AUT-FR-023), wooden P1, D-03. Fresh session.
 - ○ Automata M2 to M4 per charter.
 - ○ PLC Process Bench M0 and Garden Sonification M0: when Morgan directs.
 
@@ -22,7 +22,7 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 ## Next
 
-1. Start Automata M1 in a fresh session once Morgan approves. Morgan (2026-11-29): the first prototypes will be 3D printed. Morgan approved the charter change proposed in PR #17 (decision card, 2026-11-29); it is applied in the next PR (STL export AUT-FR-026/027, print safety AUT-SR-006, M1 adds a printed P1 prototype). Then M1: STL export, printed P1, template (AUT-FR-023), wooden P1, D-03. Run the independent Python check on M1's worked example and log it.
+1. Start Automata M1 in a fresh session once Morgan approves. Morgan (2026-11-29): the first prototypes will be 3D printed. Morgan approved the charter change proposed in PR #17 (decision card, 2026-11-29); it is applied to CHARTER.md and traceability.md in PR #18 (STL export AUT-FR-026/027, print safety AUT-SR-006, M1 adds a printed P1 prototype). Then M1: STL export, printed P1, template (AUT-FR-023), wooden P1, D-03. Run the independent Python check on M1's worked example and log it.
 2. At M2: mock-up first, then choose plain TypeScript or a UI framework; add install support (manifest, offline cache).
 
 ## Open questions

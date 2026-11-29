@@ -6,7 +6,7 @@
 
 ## Context
 
-From CHARTER.md section 7. Depends on what builds reliably in wood. The M0 library supports round tips (pin, roller, knife edge at 0 mm); flat-face synthesis waits on this decision.
+From CHARTER.md section 7. Depends on what builds reliably in printed prototypes and in wood. The M0 library supports round tips (pin, roller, knife edge at 0 mm); flat-face synthesis waits on this decision.
 
 ## Options
 

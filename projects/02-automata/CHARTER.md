@@ -31,11 +31,12 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 - Roller, pin, and flat-faced follower tips.
 - Multiple cams on one shaft with phase offsets.
 - SVG and DXF export, and a printable paper template.
+- STL export of each cam as a flat plate (the outline extruded to a set thickness), for 3D-printed prototypes.
 
 **Out of scope for v1.0**
 - Oscillating (swinging) followers and offset followers.
 - Linkage, crank-slider, and Geneva mechanism synthesis (candidate for v1.1).
-- Three-dimensional output and dynamic force analysis.
+- Three-dimensional output other than extruded flat cam plates, and dynamic force analysis.
 - Electronics of any kind.
 
 ## 4. Requirements
@@ -64,6 +65,8 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 - **AUT-FR-023:** The tool **shall** produce a printable template for US Letter paper with a 50 mm scale-check bar, for hand cutting.
 - **AUT-FR-024:** The tool **shall** save and load a complete design as a JSON file.
 - **AUT-FR-025:** The tool **shall** support at least 4 cams on one shaft, each with its own diagram and phase offset, previewed together.
+- **AUT-FR-026:** The tool **shall** export each cam as an STL file of its outline extruded to a configurable thickness, with a default of 6 mm, including the shaft bore and keying feature, at 1:1 scale in millimeters.
+- **AUT-FR-027:** STL exports **shall** apply a configurable fit clearance to the bore and keying feature, with a default of 0.2 mm (assumption, to be set from a printed test coupon).
 
 ### 4.4 Non-functional
 
@@ -86,6 +89,7 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 - **AUT-SR-003:** Laser cutting **shall** use an interlocked enclosure with fume extraction, operated per ANSI Z136.1. Only known laser-safe materials **shall** be cut. PVC and vinyl **shall not** be cut, since they release chlorine compounds.
 - **AUT-SR-004:** A piece given to a child **shall** have no detachable small parts and a non-toxic finish. A piece offered for sale as a toy **shall** meet ASTM F963.
 - **AUT-SR-005:** The tool **shall** state that its checks are kinematic design aids and not a strength or safety analysis.
+- **AUT-SR-006:** 3D printing **shall** be done in a ventilated space and supervised per the printer manufacturer's instructions. Printed parts **shall** be handled only after the bed and nozzle have cooled.
 
 ## 5. Technical approach
 
@@ -93,6 +97,7 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 - **Why the checks matter:** a pressure angle above about 30° on a translating follower pushes the follower sideways into its guide, which is the main cause of binding in wooden mechanisms. Undercutting produces a cam that cannot deliver the designed motion at all.
 - **Stack (proposed):** TypeScript, a static build, a test runner, deployment as a static page. See D-01.
 - **Material baseline:** 6 mm birch plywood for frames and cams, 6 mm hardwood dowel shafts in 6.5 mm clearance holes.
+- **Prototypes:** the first prototypes are 3D printed (material to be chosen; PLA assumed), using the same 6 mm thickness and shaft sizes, so that a printed prototype checks the design before wood is cut.
 
 ## 6. Repository structure
 
@@ -113,8 +118,8 @@ projects/02-automata/
 | ID | Decision | Options | Due |
 |---|---|---|---|
 | D-01 | Language and stack | (a) TypeScript static app. (b) Python library with a notebook front end. Tradeoff: reach and no-install use versus speed of numeric work | M0 |
-| D-02 | Cutting method for P2 and P3 | (a) Makerspace or library laser. (b) Online cutting service. (c) Scroll saw from templates. Tradeoff: precision and repeatability versus cost and access | M2 |
-| D-03 | Default follower tip | Pin, roller, or flat face. Depends on what builds reliably in wood | M1 |
+| D-02 | Cutting method for P2 and P3 | (a) Makerspace or library laser. (b) Online cutting service. (c) Scroll saw from templates. (d) 3D printing. Tradeoff: precision and repeatability versus cost and access | M2 |
+| D-03 | Default follower tip | Pin, roller, or flat face. Depends on what builds reliably in printed prototypes and in wood | M1 |
 | D-04 | Publication | Private, public tool only, or public tool with build logs | M4 |
 
 ## 8. Milestones
@@ -122,7 +127,7 @@ projects/02-automata/
 | ID | Name | Acceptance criteria | Estimate |
 |---|---|---|---|
 | M0 | Mathematics core | Three motion laws, profile synthesis, pressure-angle and undercut checks, unit tests passing (FR-003, FR-010 to FR-013, NFR-002, NFR-003). D-01 recorded | 1 weekend |
-| M1 | P1 and template export | Printable template (FR-023). P1 built by hand. Measured lift logged against designed lift. D-03 recorded | 1 weekend |
+| M1 | P1 prototype, STL and template export | STL export (FR-026, FR-027). P1 printed as a prototype, assembled, and measured lift logged against designed lift. Printable template (FR-023) and P1 built by hand in wood. D-03 recorded | 1 to 2 weekends |
 | M2 | Interactive tool | Diagram editor, animated preview, SVG and DXF export, save and load (FR-001, FR-002, FR-004, FR-014, FR-015, FR-020 to FR-024) | 2 to 3 weekends |
 | M3 | Multi-cam and P2 | Multi-cam shaft support (FR-025). P2 cut from exports and assembled. O-2 measured | 2 weekends |
 | M4 | P3 and release | P3 complete. Tool deployed. Build content published per D-04 | 2 to 4 weekends |
@@ -142,6 +147,7 @@ projects/02-automata/
 |---|---|---|
 | Friction and binding in wooden guides | Pieces stall | Clearance holes, waxed shafts, pressure-angle limit, gravity return with adequate follower weight |
 | Kerf and material thickness variation | Loose or tight fits | Kerf parameter (FR-022), a test coupon before each cut job |
+| Printed parts shrink or fit tightly | Shafts bind or cams slip | Fit clearance (FR-027), a printed test coupon before each print job |
 | Software scope growth into a general mechanism simulator | M2 never closes | Scope in section 3 is fixed for v1.0. New mechanism types go to a v1.1 list |
 | No laser access | P2 and P3 delayed | Template path (FR-023) works for every piece |
 
