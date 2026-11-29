@@ -22,10 +22,12 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 ## Next
 
-1. Start Automata M1 in a fresh session once Morgan approves: printable template (AUT-FR-023), P1, D-03. Run the independent Python check on M1's worked example and log it.
+1. Start Automata M1 in a fresh session once Morgan approves. Morgan (2026-11-29): the first prototypes will be 3D printed. PR #17 proposes the charter change (STL export AUT-FR-026/027, print safety AUT-SR-006, M1 adds a printed P1 prototype); apply it to CHARTER.md and traceability only after Morgan approves. Then M1: STL export, printed P1, template (AUT-FR-023), wooden P1, D-03. Run the independent Python check on M1's worked example and log it.
 2. At M2: mock-up first, then choose plain TypeScript or a UI framework; add install support (manifest, offline cache).
 
 ## Open questions
+
+- Charter change for 3D-printed prototypes (proposed in PR #17): approve, change or drop. Print material is assumed PLA, not confirmed.
 
 - Automata worked example: the charter gives no tip radius. Reported for 0 mm and 3 mm (a 6 mm dowel pin); D-03 sets the default.
 - Bootstrap task 5: issues #2 to #16 are one per milestone (15), with a checkbox per acceptance criterion and labels for project and `M0` to `M4`. The session tools cannot create GitHub milestone objects; Morgan can add them in the app. Split into one issue per criterion only if Morgan wants.
