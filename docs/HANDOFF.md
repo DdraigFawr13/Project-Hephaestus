@@ -4,7 +4,7 @@ Updated: 2026-11-29. A fresh session must be able to continue from this file alo
 
 ## Phase
 
-Automata M1 in progress: software merged in PR #19 (2026-11-29). P1 is being redesigned as a three-motion dragon; its spec (`projects/02-automata/docs/specs/p1-dragon.md`) was approved and merged in PR #20 (2026-11-29). Slice S1 (lever check, AUT-FR-016, and the charter change) merged in PR #21 (2026-11-29). Next: slice S2. Set-up and Automata M0 merged (PR #1). Projects 01 and 03 have not started.
+Automata M1 in progress: software merged in PR #19 (2026-11-29). P1 is being redesigned as a three-motion dragon; its spec (`projects/02-automata/docs/specs/p1-dragon.md`) was approved and merged in PR #20 (2026-11-29). Slice S1 (lever check, AUT-FR-016, and the charter change) merged in PR #21 and slice S2 (dragon parts and STL files) in PR #22 (2026-11-29). Next: Morgan prints, assembles and measures. Set-up and Automata M0 merged (PR #1). Projects 01 and 03 have not started.
 
 ## Plan map
 
@@ -12,12 +12,13 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 - ✔ Set-up: layout, charters, README, AGENTS/CLAUDE, traceability, decision stubs, shared rules `v5.3.0`, CI (PR #1).
 - ✔ Automata M0: math core, 22 tests, worked example (PR #1). D-01 decided 2026-11-29.
-- ▶ Automata M1: ✔ STL export (AUT-FR-026, FR-027), fit coupon, template (AUT-FR-023), P1 files, Python check (PR #19 merged). ✔ P1 dragon spec approved (PR #20); ✔ S1 lever check (AUT-FR-016) plus the approved charter change (PR #21); ▶ S2 dragon parts; ○ Morgan prints, assembles and measures. Wooden P1 moves to M3 (charter, PR #21). D-03 decided (pin tip).
+- ▶ Automata M1: ✔ STL export (AUT-FR-026, FR-027), fit coupon, template (AUT-FR-023), P1 files, Python check (PR #19 merged). ✔ P1 dragon spec approved (PR #20); ✔ S1 lever check (AUT-FR-016) plus the approved charter change (PR #21); ✔ S2 dragon parts and STLs (PR #22); ▶ Morgan prints, assembles and measures. Wooden P1 moves to M3 (charter, PR #21). D-03 decided (pin tip).
 - ○ Automata M2 to M4 per charter.
 - ○ PLC Process Bench M0 and Garden Sonification M0: when Morgan directs.
 
 ## Just done
 
+- 2026-11-29 S2 merged in PR #22: `npm run p1` writes 24 dragon part STLs plus coupon (watertight), `levers.json`, template with lever protractor, assembly drawing; exits 1 on a failed check. 53 tests pass; `m1_check.py` 32/32. Ten size and naming fixes to the spec's design numbers: `projects/02-automata/docs/log/2026-11-29-p1-dragon-parts.md`. `core/triangulate.ts` bridge bug fixed.
 - 2026-11-29 S1 merged in PR #21: `camwright/core/lever.ts` (`leverMotion`, `centredRodLength`) and `tests/lever.test.ts` (10 tests: spec hand values and the P1 table rod lengths and angles within 0.05 mm and 0.05°); 47 tests pass. The spec's charter change applied verbatim (scope, AUT-FR-016, AUT-FR-030, M1 and M3). Traceability FR-016 Verified in software.
 - 2026-11-29 P1 dragon spec written and checked by three fresh reviewers (two rounds, all findings fixed); approval page with animated mock-up: https://claude.ai/artifact/S1rXMBtEcrm2cdfdUVwgKf (collection `dragon-approval`).
 - 2026-11-29 Automata M1 software merged in [PR #19](https://github.com/DdraigFawr13/Project-Hephaestus/pull/19): STL plates, fit coupon, US Letter PDF template, P1 parts and build notes (`projects/02-automata/pieces/p1/README.md`), D-03 Accepted (pin tip), sun figure, Python check 15/15 (`projects/02-automata/docs/log/2026-11-29-m1-exports-and-p1-files.md`). 37 tests pass.
@@ -25,7 +26,7 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 ## Next
 
-1. S2 in a fresh session: dragon parts and files per the spec's S2 slice (J2, J3), using `leverMotion` and `centredRodLength` from `core/lever.ts`. The sun P1 is not printed.
+1. Morgan prints the coupon, then the parts, and assembles in stages per `projects/02-automata/pieces/p1/README.md`; log rod lifts and lever angles (AUT-FR-033) in a dated log entry. Adjust `printClearance` if the coupon says so.
 2. At M2: mock-up first, then choose plain TypeScript or a UI framework; add install support (manifest, offline cache).
 
 ## Open questions

@@ -24,6 +24,11 @@ function edgesOf(loop: Point[]): [Point, Point][] {
   return loop.map((p, i) => [p, loop[(i + 1) % loop.length]] as [Point, Point]);
 }
 
+/** True when v lies on the ray from m through q (m, q, v collinear, v on q's side). */
+function alongEdge(m: Point, v: Point, q: Point): boolean {
+  return cross(m, q, v) === 0 && (v.x - m.x) * (q.x - m.x) + (v.y - m.y) * (q.y - m.y) > 0;
+}
+
 /** Joins each hole to the polygon with a two-way bridge edge, giving one weakly simple loop. */
 function bridgeHoles(outer: Point[], holes: Point[][]): Point[] {
   let poly = outer.slice();
@@ -47,6 +52,9 @@ function bridgeHoles(outer: Point[], holes: Point[][]): Point[] {
       // The bridge must leave v into the polygon's interior: v's corner must contain m.
       const prev = poly[(i - 1 + poly.length) % poly.length];
       const next = poly[(i + 1) % poly.length];
+      // A bridge that runs along one of the hole's own edges at m overlaps that edge, which
+      // the crossing test cannot see (it shares m). Skip such v; a farther vertex works.
+      if (alongEdge(m, v, hole[(mi + 1) % hole.length]) || alongEdge(m, v, hole[(mi - 1 + hole.length) % hole.length])) continue;
       const convex = cross(prev, v, next) > 0;
       const left1 = cross(prev, v, m) > 0;
       const left2 = cross(v, next, m) > 0;

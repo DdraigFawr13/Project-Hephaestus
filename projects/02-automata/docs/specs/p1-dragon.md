@@ -188,6 +188,10 @@ The head cam has concave parts. Their smallest radius is 33.3 mm, larger than th
 - `designs/p1.json` is replaced with this schema: `{ name, tipRadius, shaftZ, plate: { thickness, keying, printClearance }, cams: [{ name, y, phaseDeg, baseRadius, diagram, lever: { a, pivotZ, faceOffset, topRadius } }] }`.
 - `core/stl.ts` and `core/template.ts` are reused unchanged.
 
+## Changes made in S2
+
+Ten build fixes to sizes and part names, none to a face, pivot, motion or the lever table: `docs/log/2026-11-29-p1-dragon-parts.md`, section "Changes from the spec's design numbers".
+
 ## Slices
 
 ### S1 Lever check (AUT-FR-016)

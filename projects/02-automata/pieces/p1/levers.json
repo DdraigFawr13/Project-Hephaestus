@@ -1,0 +1,1125 @@
+{
+ "shaftZ": 45,
+ "tipRadius": 3,
+ "levers": [
+  {
+   "name": "head",
+   "phaseDeg": 45,
+   "a": 10,
+   "pivotZ": 150,
+   "faceOffset": 4,
+   "topRadius": 3,
+   "rodLength": 61.692,
+   "minDeg": -16.6982,
+   "maxDeg": 16.7008,
+   "angleDegByShaft": [
+    {
+     "shaftDeg": 0,
+     "liftMm": 0.0963,
+     "angleDeg": -16.2749
+    },
+    {
+     "shaftDeg": 5,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 10,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 15,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 20,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 25,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 30,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 35,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 40,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 45,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 50,
+     "liftMm": 0.0963,
+     "angleDeg": -16.2749
+    },
+    {
+     "shaftDeg": 55,
+     "liftMm": 0.6211,
+     "angleDeg": -13.9045
+    },
+    {
+     "shaftDeg": 60,
+     "liftMm": 1.6512,
+     "angleDeg": -8.9276
+    },
+    {
+     "shaftDeg": 65,
+     "liftMm": 3,
+     "angleDeg": -1.7455
+    },
+    {
+     "shaftDeg": 70,
+     "liftMm": 4.3488,
+     "angleDeg": 6.1731
+    },
+    {
+     "shaftDeg": 75,
+     "liftMm": 5.3789,
+     "angleDeg": 12.6541
+    },
+    {
+     "shaftDeg": 80,
+     "liftMm": 5.9037,
+     "angleDeg": 16.0679
+    },
+    {
+     "shaftDeg": 85,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 90,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 95,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 100,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 105,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 110,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 115,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 120,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 125,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 130,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 135,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 140,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 145,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 150,
+     "liftMm": 5.9037,
+     "angleDeg": 16.0679
+    },
+    {
+     "shaftDeg": 155,
+     "liftMm": 5.3789,
+     "angleDeg": 12.6541
+    },
+    {
+     "shaftDeg": 160,
+     "liftMm": 4.3488,
+     "angleDeg": 6.1731
+    },
+    {
+     "shaftDeg": 165,
+     "liftMm": 3,
+     "angleDeg": -1.7455
+    },
+    {
+     "shaftDeg": 170,
+     "liftMm": 1.6512,
+     "angleDeg": -8.9276
+    },
+    {
+     "shaftDeg": 175,
+     "liftMm": 0.6211,
+     "angleDeg": -13.9045
+    },
+    {
+     "shaftDeg": 180,
+     "liftMm": 0.0963,
+     "angleDeg": -16.2749
+    },
+    {
+     "shaftDeg": 185,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 190,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 195,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 200,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 205,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 210,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 215,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 220,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 225,
+     "liftMm": 0,
+     "angleDeg": -16.6982
+    },
+    {
+     "shaftDeg": 230,
+     "liftMm": 0.0963,
+     "angleDeg": -16.2749
+    },
+    {
+     "shaftDeg": 235,
+     "liftMm": 0.6211,
+     "angleDeg": -13.9045
+    },
+    {
+     "shaftDeg": 240,
+     "liftMm": 1.6512,
+     "angleDeg": -8.9276
+    },
+    {
+     "shaftDeg": 245,
+     "liftMm": 3,
+     "angleDeg": -1.7455
+    },
+    {
+     "shaftDeg": 250,
+     "liftMm": 4.3488,
+     "angleDeg": 6.1731
+    },
+    {
+     "shaftDeg": 255,
+     "liftMm": 5.3789,
+     "angleDeg": 12.6541
+    },
+    {
+     "shaftDeg": 260,
+     "liftMm": 5.9037,
+     "angleDeg": 16.0679
+    },
+    {
+     "shaftDeg": 265,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 270,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 275,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 280,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 285,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 290,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 295,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 300,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 305,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 310,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 315,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 320,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 325,
+     "liftMm": 6,
+     "angleDeg": 16.7008
+    },
+    {
+     "shaftDeg": 330,
+     "liftMm": 5.9037,
+     "angleDeg": 16.0679
+    },
+    {
+     "shaftDeg": 335,
+     "liftMm": 5.3789,
+     "angleDeg": 12.6541
+    },
+    {
+     "shaftDeg": 340,
+     "liftMm": 4.3488,
+     "angleDeg": 6.1731
+    },
+    {
+     "shaftDeg": 345,
+     "liftMm": 3,
+     "angleDeg": -1.7455
+    },
+    {
+     "shaftDeg": 350,
+     "liftMm": 1.6512,
+     "angleDeg": -8.9276
+    },
+    {
+     "shaftDeg": 355,
+     "liftMm": 0.6211,
+     "angleDeg": -13.9045
+    }
+   ]
+  },
+  {
+   "name": "wings",
+   "phaseDeg": 0,
+   "a": 11,
+   "pivotZ": 168,
+   "faceOffset": 3,
+   "topRadius": 3,
+   "rodLength": 84.6156,
+   "minDeg": -19.9833,
+   "maxDeg": 19.9828,
+   "angleDegByShaft": [
+    {
+     "shaftDeg": 0,
+     "liftMm": 0,
+     "angleDeg": -19.9833
+    },
+    {
+     "shaftDeg": 5,
+     "liftMm": 0.0608,
+     "angleDeg": -19.7471
+    },
+    {
+     "shaftDeg": 10,
+     "liftMm": 0.2412,
+     "angleDeg": -19.039
+    },
+    {
+     "shaftDeg": 15,
+     "liftMm": 0.5359,
+     "angleDeg": -17.8613
+    },
+    {
+     "shaftDeg": 20,
+     "liftMm": 0.9358,
+     "angleDeg": -16.2197
+    },
+    {
+     "shaftDeg": 25,
+     "liftMm": 1.4288,
+     "angleDeg": -14.1268
+    },
+    {
+     "shaftDeg": 30,
+     "liftMm": 2,
+     "angleDeg": -11.6061
+    },
+    {
+     "shaftDeg": 35,
+     "liftMm": 2.6319,
+     "angleDeg": -8.6973
+    },
+    {
+     "shaftDeg": 40,
+     "liftMm": 3.3054,
+     "angleDeg": -5.4612
+    },
+    {
+     "shaftDeg": 45,
+     "liftMm": 4,
+     "angleDeg": -1.9829
+    },
+    {
+     "shaftDeg": 50,
+     "liftMm": 4.6946,
+     "angleDeg": 1.6277
+    },
+    {
+     "shaftDeg": 55,
+     "liftMm": 5.3681,
+     "angleDeg": 5.24
+    },
+    {
+     "shaftDeg": 60,
+     "liftMm": 6,
+     "angleDeg": 8.7121
+    },
+    {
+     "shaftDeg": 65,
+     "liftMm": 6.5712,
+     "angleDeg": 11.9024
+    },
+    {
+     "shaftDeg": 70,
+     "liftMm": 7.0642,
+     "angleDeg": 14.683
+    },
+    {
+     "shaftDeg": 75,
+     "liftMm": 7.4641,
+     "angleDeg": 16.9478
+    },
+    {
+     "shaftDeg": 80,
+     "liftMm": 7.7588,
+     "angleDeg": 18.6175
+    },
+    {
+     "shaftDeg": 85,
+     "liftMm": 7.9392,
+     "angleDeg": 19.6391
+    },
+    {
+     "shaftDeg": 90,
+     "liftMm": 8,
+     "angleDeg": 19.9828
+    },
+    {
+     "shaftDeg": 95,
+     "liftMm": 7.9392,
+     "angleDeg": 19.6391
+    },
+    {
+     "shaftDeg": 100,
+     "liftMm": 7.7588,
+     "angleDeg": 18.6175
+    },
+    {
+     "shaftDeg": 105,
+     "liftMm": 7.4641,
+     "angleDeg": 16.9478
+    },
+    {
+     "shaftDeg": 110,
+     "liftMm": 7.0642,
+     "angleDeg": 14.683
+    },
+    {
+     "shaftDeg": 115,
+     "liftMm": 6.5712,
+     "angleDeg": 11.9024
+    },
+    {
+     "shaftDeg": 120,
+     "liftMm": 6,
+     "angleDeg": 8.7121
+    },
+    {
+     "shaftDeg": 125,
+     "liftMm": 5.3681,
+     "angleDeg": 5.24
+    },
+    {
+     "shaftDeg": 130,
+     "liftMm": 4.6946,
+     "angleDeg": 1.6277
+    },
+    {
+     "shaftDeg": 135,
+     "liftMm": 4,
+     "angleDeg": -1.9829
+    },
+    {
+     "shaftDeg": 140,
+     "liftMm": 3.3054,
+     "angleDeg": -5.4612
+    },
+    {
+     "shaftDeg": 145,
+     "liftMm": 2.6319,
+     "angleDeg": -8.6973
+    },
+    {
+     "shaftDeg": 150,
+     "liftMm": 2,
+     "angleDeg": -11.6061
+    },
+    {
+     "shaftDeg": 155,
+     "liftMm": 1.4288,
+     "angleDeg": -14.1268
+    },
+    {
+     "shaftDeg": 160,
+     "liftMm": 0.9358,
+     "angleDeg": -16.2197
+    },
+    {
+     "shaftDeg": 165,
+     "liftMm": 0.5359,
+     "angleDeg": -17.8613
+    },
+    {
+     "shaftDeg": 170,
+     "liftMm": 0.2412,
+     "angleDeg": -19.039
+    },
+    {
+     "shaftDeg": 175,
+     "liftMm": 0.0608,
+     "angleDeg": -19.7471
+    },
+    {
+     "shaftDeg": 180,
+     "liftMm": 0,
+     "angleDeg": -19.9833
+    },
+    {
+     "shaftDeg": 185,
+     "liftMm": 0.0608,
+     "angleDeg": -19.7471
+    },
+    {
+     "shaftDeg": 190,
+     "liftMm": 0.2412,
+     "angleDeg": -19.039
+    },
+    {
+     "shaftDeg": 195,
+     "liftMm": 0.5359,
+     "angleDeg": -17.8613
+    },
+    {
+     "shaftDeg": 200,
+     "liftMm": 0.9358,
+     "angleDeg": -16.2197
+    },
+    {
+     "shaftDeg": 205,
+     "liftMm": 1.4288,
+     "angleDeg": -14.1268
+    },
+    {
+     "shaftDeg": 210,
+     "liftMm": 2,
+     "angleDeg": -11.6061
+    },
+    {
+     "shaftDeg": 215,
+     "liftMm": 2.6319,
+     "angleDeg": -8.6973
+    },
+    {
+     "shaftDeg": 220,
+     "liftMm": 3.3054,
+     "angleDeg": -5.4612
+    },
+    {
+     "shaftDeg": 225,
+     "liftMm": 4,
+     "angleDeg": -1.9829
+    },
+    {
+     "shaftDeg": 230,
+     "liftMm": 4.6946,
+     "angleDeg": 1.6277
+    },
+    {
+     "shaftDeg": 235,
+     "liftMm": 5.3681,
+     "angleDeg": 5.24
+    },
+    {
+     "shaftDeg": 240,
+     "liftMm": 6,
+     "angleDeg": 8.7121
+    },
+    {
+     "shaftDeg": 245,
+     "liftMm": 6.5712,
+     "angleDeg": 11.9024
+    },
+    {
+     "shaftDeg": 250,
+     "liftMm": 7.0642,
+     "angleDeg": 14.683
+    },
+    {
+     "shaftDeg": 255,
+     "liftMm": 7.4641,
+     "angleDeg": 16.9478
+    },
+    {
+     "shaftDeg": 260,
+     "liftMm": 7.7588,
+     "angleDeg": 18.6175
+    },
+    {
+     "shaftDeg": 265,
+     "liftMm": 7.9392,
+     "angleDeg": 19.6391
+    },
+    {
+     "shaftDeg": 270,
+     "liftMm": 8,
+     "angleDeg": 19.9828
+    },
+    {
+     "shaftDeg": 275,
+     "liftMm": 7.9392,
+     "angleDeg": 19.6391
+    },
+    {
+     "shaftDeg": 280,
+     "liftMm": 7.7588,
+     "angleDeg": 18.6175
+    },
+    {
+     "shaftDeg": 285,
+     "liftMm": 7.4641,
+     "angleDeg": 16.9478
+    },
+    {
+     "shaftDeg": 290,
+     "liftMm": 7.0642,
+     "angleDeg": 14.683
+    },
+    {
+     "shaftDeg": 295,
+     "liftMm": 6.5712,
+     "angleDeg": 11.9024
+    },
+    {
+     "shaftDeg": 300,
+     "liftMm": 6,
+     "angleDeg": 8.7121
+    },
+    {
+     "shaftDeg": 305,
+     "liftMm": 5.3681,
+     "angleDeg": 5.24
+    },
+    {
+     "shaftDeg": 310,
+     "liftMm": 4.6946,
+     "angleDeg": 1.6277
+    },
+    {
+     "shaftDeg": 315,
+     "liftMm": 4,
+     "angleDeg": -1.9829
+    },
+    {
+     "shaftDeg": 320,
+     "liftMm": 3.3054,
+     "angleDeg": -5.4612
+    },
+    {
+     "shaftDeg": 325,
+     "liftMm": 2.6319,
+     "angleDeg": -8.6973
+    },
+    {
+     "shaftDeg": 330,
+     "liftMm": 2,
+     "angleDeg": -11.6061
+    },
+    {
+     "shaftDeg": 335,
+     "liftMm": 1.4288,
+     "angleDeg": -14.1268
+    },
+    {
+     "shaftDeg": 340,
+     "liftMm": 0.9358,
+     "angleDeg": -16.2197
+    },
+    {
+     "shaftDeg": 345,
+     "liftMm": 0.5359,
+     "angleDeg": -17.8613
+    },
+    {
+     "shaftDeg": 350,
+     "liftMm": 0.2412,
+     "angleDeg": -19.039
+    },
+    {
+     "shaftDeg": 355,
+     "liftMm": 0.0608,
+     "angleDeg": -19.7471
+    }
+   ]
+  },
+  {
+   "name": "tail",
+   "phaseDeg": 90,
+   "a": 16,
+   "pivotZ": 145,
+   "faceOffset": 4,
+   "topRadius": 3,
+   "rodLength": 58.524,
+   "minDeg": -20.556,
+   "maxDeg": 20.5561,
+   "angleDegByShaft": [
+    {
+     "shaftDeg": 0,
+     "liftMm": 3.6774,
+     "angleDeg": -9.5771
+    },
+    {
+     "shaftDeg": 5,
+     "liftMm": 2.9807,
+     "angleDeg": -11.805
+    },
+    {
+     "shaftDeg": 10,
+     "liftMm": 2.346,
+     "angleDeg": -13.7753
+    },
+    {
+     "shaftDeg": 15,
+     "liftMm": 1.7836,
+     "angleDeg": -15.4731
+    },
+    {
+     "shaftDeg": 20,
+     "liftMm": 1.3006,
+     "angleDeg": -16.8949
+    },
+    {
+     "shaftDeg": 25,
+     "liftMm": 0.9006,
+     "angleDeg": -18.0469
+    },
+    {
+     "shaftDeg": 30,
+     "liftMm": 0.5836,
+     "angleDeg": -18.9433
+    },
+    {
+     "shaftDeg": 35,
+     "liftMm": 0.346,
+     "angleDeg": -19.6058
+    },
+    {
+     "shaftDeg": 40,
+     "liftMm": 0.1807,
+     "angleDeg": -20.0619
+    },
+    {
+     "shaftDeg": 45,
+     "liftMm": 0.0774,
+     "angleDeg": -20.3449
+    },
+    {
+     "shaftDeg": 50,
+     "liftMm": 0.0232,
+     "angleDeg": -20.4928
+    },
+    {
+     "shaftDeg": 55,
+     "liftMm": 0.0029,
+     "angleDeg": -20.548
+    },
+    {
+     "shaftDeg": 60,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 65,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 70,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 75,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 80,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 85,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 90,
+     "liftMm": 0,
+     "angleDeg": -20.556
+    },
+    {
+     "shaftDeg": 95,
+     "liftMm": 0.0029,
+     "angleDeg": -20.548
+    },
+    {
+     "shaftDeg": 100,
+     "liftMm": 0.0232,
+     "angleDeg": -20.4928
+    },
+    {
+     "shaftDeg": 105,
+     "liftMm": 0.0774,
+     "angleDeg": -20.3449
+    },
+    {
+     "shaftDeg": 110,
+     "liftMm": 0.1807,
+     "angleDeg": -20.0619
+    },
+    {
+     "shaftDeg": 115,
+     "liftMm": 0.346,
+     "angleDeg": -19.6058
+    },
+    {
+     "shaftDeg": 120,
+     "liftMm": 0.5836,
+     "angleDeg": -18.9433
+    },
+    {
+     "shaftDeg": 125,
+     "liftMm": 0.9006,
+     "angleDeg": -18.0469
+    },
+    {
+     "shaftDeg": 130,
+     "liftMm": 1.3006,
+     "angleDeg": -16.8949
+    },
+    {
+     "shaftDeg": 135,
+     "liftMm": 1.7836,
+     "angleDeg": -15.4731
+    },
+    {
+     "shaftDeg": 140,
+     "liftMm": 2.346,
+     "angleDeg": -13.7753
+    },
+    {
+     "shaftDeg": 145,
+     "liftMm": 2.9807,
+     "angleDeg": -11.805
+    },
+    {
+     "shaftDeg": 150,
+     "liftMm": 3.6774,
+     "angleDeg": -9.5771
+    },
+    {
+     "shaftDeg": 155,
+     "liftMm": 4.4232,
+     "angleDeg": -7.1194
+    },
+    {
+     "shaftDeg": 160,
+     "liftMm": 5.2029,
+     "angleDeg": -4.4731
+    },
+    {
+     "shaftDeg": 165,
+     "liftMm": 6,
+     "angleDeg": -1.693
+    },
+    {
+     "shaftDeg": 170,
+     "liftMm": 6.7971,
+     "angleDeg": 1.1548
+    },
+    {
+     "shaftDeg": 175,
+     "liftMm": 7.5768,
+     "angleDeg": 3.9967
+    },
+    {
+     "shaftDeg": 180,
+     "liftMm": 8.3226,
+     "angleDeg": 6.7565
+    },
+    {
+     "shaftDeg": 185,
+     "liftMm": 9.0193,
+     "angleDeg": 9.3618
+    },
+    {
+     "shaftDeg": 190,
+     "liftMm": 9.654,
+     "angleDeg": 11.7493
+    },
+    {
+     "shaftDeg": 195,
+     "liftMm": 10.2164,
+     "angleDeg": 13.8697
+    },
+    {
+     "shaftDeg": 200,
+     "liftMm": 10.6994,
+     "angleDeg": 15.6898
+    },
+    {
+     "shaftDeg": 205,
+     "liftMm": 11.0994,
+     "angleDeg": 17.1936
+    },
+    {
+     "shaftDeg": 210,
+     "liftMm": 11.4164,
+     "angleDeg": 18.3815
+    },
+    {
+     "shaftDeg": 215,
+     "liftMm": 11.654,
+     "angleDeg": 19.2691
+    },
+    {
+     "shaftDeg": 220,
+     "liftMm": 11.8193,
+     "angleDeg": 19.8848
+    },
+    {
+     "shaftDeg": 225,
+     "liftMm": 11.9226,
+     "angleDeg": 20.2688
+    },
+    {
+     "shaftDeg": 230,
+     "liftMm": 11.9768,
+     "angleDeg": 20.4701
+    },
+    {
+     "shaftDeg": 235,
+     "liftMm": 11.9971,
+     "angleDeg": 20.5453
+    },
+    {
+     "shaftDeg": 240,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 245,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 250,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 255,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 260,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 265,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 270,
+     "liftMm": 12,
+     "angleDeg": 20.5561
+    },
+    {
+     "shaftDeg": 275,
+     "liftMm": 11.9971,
+     "angleDeg": 20.5453
+    },
+    {
+     "shaftDeg": 280,
+     "liftMm": 11.9768,
+     "angleDeg": 20.4701
+    },
+    {
+     "shaftDeg": 285,
+     "liftMm": 11.9226,
+     "angleDeg": 20.2688
+    },
+    {
+     "shaftDeg": 290,
+     "liftMm": 11.8193,
+     "angleDeg": 19.8848
+    },
+    {
+     "shaftDeg": 295,
+     "liftMm": 11.654,
+     "angleDeg": 19.2691
+    },
+    {
+     "shaftDeg": 300,
+     "liftMm": 11.4164,
+     "angleDeg": 18.3815
+    },
+    {
+     "shaftDeg": 305,
+     "liftMm": 11.0994,
+     "angleDeg": 17.1936
+    },
+    {
+     "shaftDeg": 310,
+     "liftMm": 10.6994,
+     "angleDeg": 15.6898
+    },
+    {
+     "shaftDeg": 315,
+     "liftMm": 10.2164,
+     "angleDeg": 13.8697
+    },
+    {
+     "shaftDeg": 320,
+     "liftMm": 9.654,
+     "angleDeg": 11.7493
+    },
+    {
+     "shaftDeg": 325,
+     "liftMm": 9.0193,
+     "angleDeg": 9.3618
+    },
+    {
+     "shaftDeg": 330,
+     "liftMm": 8.3226,
+     "angleDeg": 6.7565
+    },
+    {
+     "shaftDeg": 335,
+     "liftMm": 7.5768,
+     "angleDeg": 3.9967
+    },
+    {
+     "shaftDeg": 340,
+     "liftMm": 6.7971,
+     "angleDeg": 1.1548
+    },
+    {
+     "shaftDeg": 345,
+     "liftMm": 6,
+     "angleDeg": -1.693
+    },
+    {
+     "shaftDeg": 350,
+     "liftMm": 5.2029,
+     "angleDeg": -4.4731
+    },
+    {
+     "shaftDeg": 355,
+     "liftMm": 4.4232,
+     "angleDeg": -7.1194
+    }
+   ]
+  }
+ ]
+}
