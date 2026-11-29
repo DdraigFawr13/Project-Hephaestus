@@ -11,7 +11,8 @@
     "test": "node --test --test-timeout=30000 \"tests/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test",
-    "example": "node scripts/worked-example.ts"
+    "example": "node scripts/worked-example.ts",
+    "p1": "node scripts/p1.ts"
   },
   "devDependencies": {
     "@types/node": "22.18.0",
