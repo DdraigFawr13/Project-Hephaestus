@@ -27,12 +27,13 @@ Shown at the start of a session and when asking the owner to approve a PR or a m
 
 ## Open questions
 
-- Charter change for 3D-printed prototypes (proposed in PR #17): approve, change or drop. Print material is assumed PLA, not confirmed.
+- Print material is assumed PLA, not confirmed by Morgan.
 
 - Automata worked example: the charter gives no tip radius. Reported for 0 mm and 3 mm (a 6 mm dowel pin); D-03 sets the default.
 - Bootstrap task 5: issues #2 to #16 are one per milestone (15), with a checkbox per acceptance criterion and labels for project and `M0` to `M4`. The session tools cannot create GitHub milestone objects; Morgan can add them in the app. Split into one issue per criterion only if Morgan wants.
 
 ## Decisions since the last plan update
 
+- 2026-11-29 Charter change for 3D-printed prototypes approved (PR #17 description); PR #17 merged.
 - 2026-11-29 Automata D-01 Accepted: TypeScript, installable web app; Python check per milestone worked example; M2 UI approach decided from a mock-up. [Form](https://claude.ai/artifact/TQfoy4Nrz8GdreH9YYFYqv).
 - 2026-11-29 D-001 to D-003 in `docs/DECISIONS.md` Accepted with PR #1 (Morgan "I approve the initial pr").
