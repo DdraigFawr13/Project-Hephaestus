@@ -7,3 +7,4 @@ export * from './triangulate.ts';
 export * from './plate.ts';
 export * from './stl.ts';
 export * from './template.ts';
+export * from './lever.ts';

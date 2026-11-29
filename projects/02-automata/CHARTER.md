@@ -32,6 +32,7 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 - Multiple cams on one shaft with phase offsets.
 - SVG and DXF export, and a printable paper template.
 - STL export of each cam as a flat plate (the outline extruded to a set thickness), for 3D-printed prototypes.
+- Swing and contact-angle check of a pivoted lever pushed by a translating follower.
 
 **Out of scope for v1.0**
 - Oscillating (swinging) followers and offset followers.
@@ -56,6 +57,7 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 - **AUT-FR-013:** The tool **shall** flag any segment boundary with a discontinuity in velocity or acceleration, and name the motion law that causes it.
 - **AUT-FR-014:** The tool **shall** suggest the smallest base circle radius, in 1 mm steps, that clears the pressure-angle and undercut checks.
 - **AUT-FR-015:** The tool **shall** show an animated preview of cam and follower with displacement, velocity, and acceleration plots.
+- **AUT-FR-016:** The tool **shall** compute, for a pivoted lever with a flat face pushed by the round top end of a translating follower, the lever angle and the contact angle over the full revolution, and flag any contact angle above a configurable limit, with a default of 30°.
 
 ### 4.3 Functional: output
 
@@ -77,7 +79,7 @@ Two linked deliverables. **Camwright** is a browser tool that converts a desired
 
 ### 4.5 Physical pieces
 
-- **AUT-FR-030 (P1):** A single-cam piece with one figure that rises and falls once per crank revolution. The cam **shall** be hand cut from the printed template.
+- **AUT-FR-030 (P1):** A dragon on one shaft with three cams, with wings that flap, a head that nods and a tail that lifts, using at least 2 motion laws. A printed prototype **shall** be built from exported STL files. A wooden version **shall** be cut from the printed template at M3.
 - **AUT-FR-031 (P2):** A three-cam piece on a common shaft with phase offsets, cut from exported files.
 - **AUT-FR-032 (P3):** An original scene of the owner's design using at least 3 followers and 2 different motion laws.
 - **AUT-FR-033:** Each piece **shall** have a build-log entry with the design JSON, a bill of materials, photos, and measured follower lift compared with designed lift.
@@ -127,9 +129,9 @@ projects/02-automata/
 | ID | Name | Acceptance criteria | Estimate |
 |---|---|---|---|
 | M0 | Mathematics core | Three motion laws, profile synthesis, pressure-angle and undercut checks, unit tests passing (FR-003, FR-010 to FR-013, NFR-002, NFR-003). D-01 recorded | 1 weekend |
-| M1 | P1 prototype, STL and template export | STL export (FR-026, FR-027). P1 printed as a prototype, assembled, and measured lift logged against designed lift. Printable template (FR-023) and P1 built by hand in wood. D-03 recorded | 1 to 2 weekends |
+| M1 | P1 prototype, STL and template export | STL export (FR-026, FR-027). Lever check (FR-016). P1 dragon printed and assembled, with rod lifts and lever swings measured and logged. D-03 recorded. The template (FR-023) stays verified in software; its hand-cut use moves to M3 | 1 to 2 weekends |
 | M2 | Interactive tool | Diagram editor, animated preview, SVG and DXF export, save and load (FR-001, FR-002, FR-004, FR-014, FR-015, FR-020 to FR-024) | 2 to 3 weekends |
-| M3 | Multi-cam and P2 | Multi-cam shaft support (FR-025). P2 cut from exports and assembled. O-2 measured | 2 weekends |
+| M3 | Multi-cam and P2 | Multi-cam shaft support (FR-025). P2 cut from exports and assembled. O-2 measured. The wooden P1 dragon, cut from the template | 2 weekends |
 | M4 | P3 and release | P3 complete. Tool deployed. Build content published per D-04 | 2 to 4 weekends |
 
 ## 9. Budget

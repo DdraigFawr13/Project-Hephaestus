@@ -1,7 +1,7 @@
 # P1 dragon: a printed three-motion automaton and a lever check
 
 - **Status:** Approved by Morgan 2026-11-29 ("Approved, start building" on https://claude.ai/artifact/S1rXMBtEcrm2cdfdUVwgKf)
-- **Planned in:** M1 questions form https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA, concepts form https://claude.ai/artifact/2HyuznkVrh1T6oyc6K1eKs, plan confirmed on a decision card (all 2026-11-29). **Decisions:** D-01, D-03; the charter change below is proposed, not approved.
+- **Planned in:** M1 questions form https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA, concepts form https://claude.ai/artifact/2HyuznkVrh1T6oyc6K1eKs, plan confirmed on a decision card (all 2026-11-29). **Decisions:** D-01, D-03; the charter change below was approved with this spec and applied to CHARTER.md in S1.
 
 ## Problem
 
@@ -24,7 +24,7 @@ P1 today is one cam lifting a sun. It shows one motion. camwright cannot say how
 - The sun P1. It is not printed, and S2 replaces its files.
 - The wooden dragon. It moves to M3 under the proposed charter change.
 
-## Proposed charter change (needs Morgan's explicit approval; CHARTER.md stays unedited until then)
+## Charter change (approved by Morgan with this spec on 2026-11-29; applied in S1)
 
 - **Section 3, in scope, add:** "Swing and contact-angle check of a pivoted lever pushed by a translating follower." Linkage synthesis stays out of scope.
 - **New AUT-FR-016:** "The tool **shall** compute, for a pivoted lever with a flat face pushed by the round top end of a translating follower, the lever angle and the contact angle over the full revolution, and flag any contact angle above a configurable limit, with a default of 30°."
