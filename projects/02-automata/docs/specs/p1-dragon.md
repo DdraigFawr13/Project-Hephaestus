@@ -1,6 +1,6 @@
 # P1 dragon: a printed three-motion automaton and a lever check
 
-- **Status:** Draft, awaiting approval on https://claude.ai/artifact/S1rXMBtEcrm2cdfdUVwgKf
+- **Status:** Approved by Morgan 2026-11-29 ("Approved, start building" on https://claude.ai/artifact/S1rXMBtEcrm2cdfdUVwgKf)
 - **Planned in:** M1 questions form https://claude.ai/artifact/7bAgPrXwkA4M8AJa4XYQwA, concepts form https://claude.ai/artifact/2HyuznkVrh1T6oyc6K1eKs, plan confirmed on a decision card (all 2026-11-29). **Decisions:** D-01, D-03; the charter change below is proposed, not approved.
 
 ## Problem
