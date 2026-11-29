@@ -13,6 +13,7 @@ From CHARTER.md section 7.
 - (a) Makerspace or library laser.
 - (b) Online cutting service.
 - (c) Scroll saw from templates.
+- (d) 3D printing (added 2026-11-29 with the charter change for printed prototypes).
 
 ## Tradeoffs
 
