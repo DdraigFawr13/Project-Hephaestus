@@ -1,0 +1,21 @@
+{
+  "name": "camwright",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Disc cam design: motion laws, profile synthesis and checks (projects/02-automata).",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=30000 \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "example": "node scripts/worked-example.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "npm@10.9.9"
+}

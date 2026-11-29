@@ -1,0 +1,15 @@
+{
+  "name": "M0 worked example",
+  "source": "CHARTER.md section 12, task 4",
+  "baseRadius": 40,
+  "stepDeg": 0.5,
+  "tipRadiiToReport": [0, 3],
+  "diagram": {
+    "segments": [
+      { "type": "rise", "law": "cycloidal", "spanDeg": 120, "lift": 20 },
+      { "type": "dwell", "spanDeg": 60 },
+      { "type": "return", "law": "cycloidal", "spanDeg": 120, "lift": 20 },
+      { "type": "dwell", "spanDeg": 60 }
+    ]
+  }
+}
