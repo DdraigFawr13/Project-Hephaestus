@@ -25,6 +25,21 @@ export interface PlateOptions {
    * Each sits on radius `radius` under the follower at that angle.
    */
   marks?: { angleDeg: number; radius: number; diameter: number }[];
+  /**
+   * Cam phase on a shared shaft, degrees. The outline and marks are turned by −phase about
+   * the bore centre; the keying holes stay put. At shaft angle = phase the follower sits on
+   * the cam's θ = 0 point, so the cam angle is (shaft angle − phase). Default 0°.
+   */
+  phaseDeg?: number;
+}
+
+/** Turns a loop about the origin by angleDeg (counter-clockwise when positive). */
+function turn(loop: Loop, angleDeg: number): Loop {
+  if (angleDeg === 0) return loop;
+  const t = (angleDeg * Math.PI) / 180;
+  const c = Math.cos(t);
+  const s = Math.sin(t);
+  return loop.map((p) => ({ x: p.x * c - p.y * s, y: p.x * s + p.y * c }));
 }
 
 /** The cam surface as a loop, taken from the synthesised profile samples. */
@@ -52,10 +67,12 @@ export function keyingHoles(keying: Keying, clearance: number): Loop[] {
 export function camPlate(profile: CamProfile, options: PlateOptions): Shape {
   const clearance = options.clearance ?? DEFAULT_FIT_CLEARANCE_MM;
   if (!(clearance >= 0)) throw new RangeError(`Fit clearance is ${clearance} mm; it must be 0 mm or more.`);
+  const phase = options.phaseDeg ?? 0;
+  if (!Number.isFinite(phase)) throw new RangeError(`Phase is ${phase}°; it must be a finite number.`);
   const holes = keyingHoles(options.keying, clearance);
   for (const m of options.marks ?? []) {
     const c = camFramePoint(m.angleDeg, m.radius);
-    holes.push(circle(m.diameter / 2, c.x, c.y));
+    holes.push(turn(circle(m.diameter / 2, c.x, c.y), -phase));
   }
   // Every hole must stay inside the base circle with at least 2 mm of material.
   const limit = profile.params.baseRadius - 2;
@@ -63,5 +80,5 @@ export function camPlate(profile: CamProfile, options: PlateOptions): Shape {
     const far = Math.max(...h.map((p) => Math.hypot(p.x, p.y)));
     if (far > limit) throw new RangeError(`A hole reaches ${far.toFixed(2)} mm from the centre; keep it inside ${limit} mm.`);
   }
-  return { outer: camOutline(profile), holes };
+  return { outer: turn(camOutline(profile), -phase), holes };
 }

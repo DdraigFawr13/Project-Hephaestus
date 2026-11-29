@@ -42,6 +42,17 @@ test('triangulation covers a plate with holes exactly, every triangle counter-cl
   assert.ok(Math.abs(sum - 1168) < 1e-9, `area ${sum}`);
 });
 
+test('triangulation handles holes lined up on one vertical, as in the P1 rod guides', () => {
+  // Hand value: 30 x 120 = 3600 mm², minus three 6.4 x 6.4 squares (40.96 mm² each) = 3477.12 mm².
+  const sq = (y: number) => rect(-3.2, y - 3.2, 3.2, y + 3.2);
+  const shape = { outer: rect(-15, -60, 15, 60), holes: [sq(-40), sq(0), sq(40)] };
+  const tris = triangulate(shape);
+  assert.ok(tris.every((t) => triArea(t) > 0));
+  const sum = tris.reduce((s, t) => s + triArea(t), 0);
+  assert.ok(Math.abs(sum - 3477.12) < 1e-9, `area ${sum}`);
+  assert.equal(meshReport(extrude(shape, 6)).watertight, true);
+});
+
 test('AUT-FR-026: an extruded plate is closed, wound outward, and has area x thickness volume', () => {
   // Hand value: 20 x 10 x 6 mm block with a 4 x 4 mm square hole: (200 − 16) x 6 = 1104 mm³.
   const block = extrude({ outer: rect(0, 0, 20, 10), holes: [rect(8, 3, 12, 7)] }, 6);
@@ -110,6 +121,19 @@ test('AUT-FR-021: zero and 90° marks sit under the follower at those cam angles
   assert.ok(Math.abs(zero.x) < 1e-9 && Math.abs(zero.y - 30) < 1e-9);
   assert.ok(Math.abs(ninety.x - 30) < 1e-9 && Math.abs(ninety.y) < 1e-9);
   assert.throws(() => camPlate(profile, { keying: key, marks: [{ angleDeg: 0, radius: 39, diameter: 3 }] }), RangeError);
+});
+
+test('AUT-FR-021: phaseDeg turns the outline and marks by −phase and leaves the D-bore where it is', () => {
+  const marks = [{ angleDeg: 0, radius: 30, diameter: 3 }];
+  const plain = camPlate(profile, { keying: key, marks });
+  const turned = camPlate(profile, { keying: key, marks, phaseDeg: 90 });
+  // Hand value: turning by −90° (clockwise) takes (x, y) to (y, −x), so the zero mark at
+  // (0, 30) moves to (30, 0) and the outline's θ = 0 point (0, 40) moves to (40, 0).
+  const c = turned.holes[1].reduce((s, p) => ({ x: s.x + p.x / turned.holes[1].length, y: s.y + p.y / turned.holes[1].length }), { x: 0, y: 0 });
+  assert.ok(Math.abs(c.x - 30) < 1e-9 && Math.abs(c.y) < 1e-9, `mark at ${c.x}, ${c.y}`);
+  assert.ok(Math.abs(turned.outer[0].x - 40) < 1e-9 && Math.abs(turned.outer[0].y) < 1e-9, `θ = 0 at ${turned.outer[0].x}, ${turned.outer[0].y}`);
+  assert.deepEqual(turned.holes[0], plain.holes[0]);
+  assert.ok(Math.abs(shapeArea(turned) - shapeArea(plain)) < 1e-6);
 });
 
 test('AUT-FR-021: two-pin keying gives a round bore and two pin holes', () => {

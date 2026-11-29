@@ -1,24 +1,62 @@
 {
-  "name": "P1 single cam",
-  "source": "CHARTER.md AUT-FR-030; same motion as the M0 worked example (section 12, task 4)",
-  "baseRadius": 40,
+  "name": "P1 dragon",
+  "source": "CHARTER.md AUT-FR-030; spec docs/specs/p1-dragon.md (approved 2026-11-29)",
   "tipRadius": 3,
-  "stepDeg": 0.5,
-  "diagram": {
-    "segments": [
-      { "type": "rise", "law": "cycloidal", "spanDeg": 120, "lift": 20 },
-      { "type": "dwell", "spanDeg": 60 },
-      { "type": "return", "law": "cycloidal", "spanDeg": 120, "lift": 20 },
-      { "type": "dwell", "spanDeg": 60 }
-    ]
-  },
+  "shaftZ": 45,
   "plate": {
     "thickness": 6,
     "keying": { "kind": "d-flat", "diameter": 6, "flatDepth": 0.5 },
-    "printClearance": 0.2,
-    "marks": [
-      { "angleDeg": 0, "radius": 30, "diameter": 3 },
-      { "angleDeg": 90, "radius": 30, "diameter": 1.5 }
-    ]
-  }
+    "printClearance": 0.2
+  },
+  "cams": [
+    {
+      "name": "head",
+      "y": -40,
+      "phaseDeg": 45,
+      "baseRadius": 30,
+      "diagram": {
+        "segments": [
+          { "type": "rise", "law": "polynomial-345", "spanDeg": 40, "lift": 6 },
+          { "type": "dwell", "spanDeg": 60 },
+          { "type": "return", "law": "polynomial-345", "spanDeg": 40, "lift": 6 },
+          { "type": "dwell", "spanDeg": 40 },
+          { "type": "rise", "law": "polynomial-345", "spanDeg": 40, "lift": 6 },
+          { "type": "dwell", "spanDeg": 60 },
+          { "type": "return", "law": "polynomial-345", "spanDeg": 40, "lift": 6 },
+          { "type": "dwell", "spanDeg": 40 }
+        ]
+      },
+      "lever": { "a": 10, "pivotZ": 150, "faceOffset": 4, "topRadius": 3 }
+    },
+    {
+      "name": "wings",
+      "y": 0,
+      "phaseDeg": 0,
+      "baseRadius": 25,
+      "diagram": {
+        "segments": [
+          { "type": "rise", "law": "simple-harmonic", "spanDeg": 90, "lift": 8 },
+          { "type": "return", "law": "simple-harmonic", "spanDeg": 90, "lift": 8 },
+          { "type": "rise", "law": "simple-harmonic", "spanDeg": 90, "lift": 8 },
+          { "type": "return", "law": "simple-harmonic", "spanDeg": 90, "lift": 8 }
+        ]
+      },
+      "lever": { "a": 11, "pivotZ": 168, "faceOffset": 3, "topRadius": 3 }
+    },
+    {
+      "name": "tail",
+      "y": 40,
+      "phaseDeg": 90,
+      "baseRadius": 25,
+      "diagram": {
+        "segments": [
+          { "type": "rise", "law": "cycloidal", "spanDeg": 150, "lift": 12 },
+          { "type": "dwell", "spanDeg": 30 },
+          { "type": "return", "law": "cycloidal", "spanDeg": 150, "lift": 12 },
+          { "type": "dwell", "spanDeg": 30 }
+        ]
+      },
+      "lever": { "a": 16, "pivotZ": 145, "faceOffset": 4, "topRadius": 3 }
+    }
+  ]
 }
