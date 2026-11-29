@@ -55,7 +55,11 @@ P1 today is one cam lifting a sun. It shows one motion. camwright cannot say how
   - prints a cam table and a lever table;
   - exits with code 1 if any cam or lever check fails;
   - writes an assembly drawing at shaft angles 0°, 60° and 120°.
-- **Check:** `tests/p1.test.ts` (rewritten), which must fail before S2. It asserts every clearance in the Design table, a 256 mm bed fit, watertight parts, and every cam and lever check passing.
+- **Check:** `tests/p1.test.ts` (rewritten), which must fail before S2. It asserts all of the following:
+  - at every 5° of shaft angle, at least 3 mm between each cam and both guides, between each rod's lowest end and the lower guide's underside, and between the wing rod's T-cap and the body notch, brackets and knuckles;
+  - every lever's contact point stays on its face with at least 1 mm to spare (`contactMm`);
+  - the turning sense in Design;
+  - a 256 mm bed fit, watertight parts, and every cam and lever check passing.
 
 ### J3 Independent check (S2)
 
@@ -86,7 +90,9 @@ P1 today is one cam lifting a sun. It shows one motion. camwright cannot say how
   - the largest pressure angle is 24.2° and the largest contact angle 20.6°;
   - the coupon sets the clearances first;
   - each lever's weight presses its rod onto its cam.
-  - Rubber-band hooks are not built in (assumption: they are not needed; revisit after the tail-first stage).
+  - The return force is not calculated (force analysis is out of scope, charter section 3). Gravity return is an assumption, tested at assembly stage 2 (rod alone) and stage 3 (tail lever on its rod).
+  - Each rod's top sits about 28 mm above the upper guide, and the guides are 26 mm apart, so a side load at the top is roughly doubled at the guides (estimate, not measured). The contact angles stay at or under 20.6° to keep that load small.
+  - Fallback if a stage stalls: every lever and the base get one Ø3 mm hook hole now, so a small rubber band can be added without reprinting. Rubber bands are not part of the default build.
 - The rods are light, about 3 g by estimate (not measured), and may not fall in the guides. Mitigations: the lever weight on top, and the staged assembly shows this before the full build.
 - The 146 mm printed D-shaft could flex. It prints lying on its flat, so layer lines run along it. Fallback: a 6 mm steel D-shaft, which needs ordering.
 
@@ -97,6 +103,7 @@ Assembly coordinates (mm):
 - shaft along y at z = 45;
 - cams centred on x = 0, at y = −40 (head), 0 (wings) and +40 (tail);
 - the crank on the +y end. Plate thickness is 6 mm unless stated.
+- **Turning sense:** seen from the crank end (+y looking toward −y), the crank turns anticlockwise and the shaft angle increases. Each cam plate is mounted with its +z face (the face its STL was modelled on) toward the crank, so the cam angle θ increases with the shaft angle, matching `camFramePoint` (polar angle 90° − θ). S2's `tests/p1.test.ts` asserts this on the placed meshes: at shaft angle 45° the head rod sits on the head cam's θ = 0 point, and at 90° the tail rod sits on the tail cam's θ = 0 point. J3 cannot catch a mirror, so this test is the guard.
 
 **Lever model (core/lever.ts):**
 - Inputs:
@@ -113,12 +120,12 @@ Assembly coordinates (mm):
 ```ts
 export const DEFAULT_LEVER_CONTACT_LIMIT_DEG = 30;
 export interface Lever { a: number; pivotZ: number; faceOffset: number; topRadius: number; rodLength: number; limitDeg?: number }
-export interface LeverReport { angleDeg: number[]; minDeg: number; maxDeg: number; swingDeg: number; maxContactDeg: number; overLimitDeg: number[]; ok: boolean }
+export interface LeverReport { angleDeg: number[]; minDeg: number; maxDeg: number; swingDeg: number; maxContactDeg: number; overLimitDeg: number[]; contactMm: number[]; ok: boolean }
 export function leverMotion(profile: CamProfile, shaftZ: number, lever: Lever): LeverReport
 export function centredRodLength(profile: CamProfile, shaftZ: number, lever: Omit<Lever, 'rodLength'>): number // bisection to 0.001 mm
 ```
 
-"Over the limit" means |φ| > limit, the same as `checkPressureAngle`. `leverMotion` throws a RangeError if a ≤ 0 or if √(a² + w²) < k at any sample.
+"Over the limit" means |φ| > limit, the same as `checkPressureAngle`. `leverMotion` throws a RangeError if a ≤ 0, if √(a² + w²) < k at any sample, or if |φ| > 60° at any sample (the wrong branch of the solution, or a lever drawn on the wrong side). The report also gives `contactMm`: the distance along the face from the point under the pivot to the contact point, at every sample, so S2 can assert that the contact stays on the face.
 
 **The three motions** (camwright, 2026-11-29, tip radius 3 mm, rod length centred):
 
@@ -146,22 +153,26 @@ The head cam has concave parts. Their smallest radius is 33.3 mm, larger than th
   - `shaft`: D-shaft, 146 long, printed on its flat.
   - `cam-head`, `cam-wings`, `cam-tail`: D-bores; outline turned by −phase about the shaft centre. The test: at shaft angle = phase, the rod sits on the cam's θ = 0.
   - `spacer-17-x2` and `spacer-34-x2`: rings Ø12 with a D-bore, printed standing. They fill y −60 to −43, −37 to −3, 3 to 37 and 43 to 60.
-  - `crank`, `collar`, `handle`: as now.
+  - `crank`, `collar`, `handle`: the existing `crank()`, `collar()` and handle peg in `scripts/p1-parts.ts`, unchanged (crank throw 35 mm, running hole 6.5 mm).
 - **Rods**
   - `rod-head` and `rod-tail`: 6 x 6 bars with both ends rounded (r = 3) in the y-z plane.
   - `rod-wings`: a bar in the x-z plane with a T-cap 40 wide on top. The cap ends are rounded (r = 3) with centres at x = ±17, so a = 11 from each wing hinge at x = ±6.
 - **Body**
-  - `body-side-x2`: dragon silhouette in the y-z plane, y −34 to +34, z 120 to 162, at x = ±(3.2 to 9.2). Legs with tabs into the upper guide at y = ±20. Pivot holes Ø2.0 + 2c at (y −30, z 150) and (y +30, z 145).
-  - `body-spacer-x2`: 6.4 x 10 x 10 blocks at y = ±20, z 125 to 135.
+  - `body-side-x2`: dragon silhouette in the y-z plane at x = ±(3.5 to 9.5), so the gap between the sides is 7.0 mm (0.5 mm each side of a 6 mm rod or lever). Starting outline, (y, z) in mm: (−34, 140), (−30, 132), (−24, 128), (−24, 120), (−16, 120), (−16, 128), (16, 128), (16, 120), (24, 120), (24, 128), (30, 132), (34, 140), (34, 152), (26, 160), (10, 162), (−10, 162), (−26, 158), (−34, 152). The two feet (y ±16 to ±24) end in tabs into the upper guide.
+    - A notch in the top edge, y −4.5 to +4.5, down to z 151, lets the wing rod's T-cap pass. The cap's lowest bottom is z 154.6 and its highest top z 168.6 (C.z 157.6 to 165.6, camwright 2026-11-29), so the notch leaves 3.6 mm.
+    - Blind pivot holes Ø2.0 + 2c, 4 mm deep from the inner face, at (y −30, z 150) and (y +24, z 145). A pin cut to 7.0 + 2 x 4 − 1 = 14 mm long is trapped between the sides.
+  - `body-spacer-x2`: 7.0 x 10 x 10 blocks at y = ±20, z 125 to 135.
 - **Levers**
-  - `head`: lever plate in the gap, pivot at y −30. The head and jaw extend forward over the head rod; the rod touches the underside at a = 10.
-  - `tail`: lever plate in the gap, pivot at y +30, extending back; the rod touches it at a = 16.
+  - `head`: lever plate in the gap, pivot at (y −30, z 150). Starting outline (y, z): (−26, 146), (−45, 146), (−55, 150), (−66, 152), (−74, 156), (−74, 160), (−64, 164), (−70, 168), (−60, 172), (−50, 172), (−44, 166), (−36, 160), (−28, 158), (−25, 153). The underside z 146 is the face (e = 4); the rod at y −40 touches it at a = 10, and the face runs from y −26 to −45.
+  - `tail`: lever plate in the gap, pivot at (y +24, z 145), extending back. Starting outline (y, z): (20, 141), (60, 141), (78, 145), (90, 152), (100, 148), (98, 160), (88, 158), (74, 151), (54, 150), (32, 152), (20, 148). The underside z 141 is the face (e = 4); the rod at y +40 touches it at a = 16, and the face runs from y 20 to 60.
+  - The outlines are starting shapes, drawn in the mock-up. S2 may change them only outside the faces and the pivot holes, and the J2 clearance test then applies to the shapes it ships.
 - **Wings**
-  - `wing-x2`: 4 mm plates in the x-y plane, glued to `wing-knuckle-x4`. The knuckles are x-z profile blocks 6 mm along y with a Ø2.0 + 2c hole along y.
-  - `hinge-bracket-x2`: x-z blocks glued on the body top at x = ±6, carrying the y-axis pins at z = 168.
+  - `wing-x2`: 4 mm plates in the x-y plane. Starting outline (x, y) for the +x wing, mirrored for −x: (6, −20), (30, −26), (55, −22), (78, −6), (70, 4), (58, 0), (52, 14), (40, 8), (30, 22), (18, 14), (6, 20). The span is 72 mm from the hinge.
+  - `wing-knuckle-x4`: x-z profile blocks, 4 mm along y, at y ±(9.5 to 13.5), with a Ø2.0 + 2c hole along y at (x ±6, z 168). Each wing is glued to its two knuckles.
+  - `hinge-bracket-x4`: x-z blocks, 4 mm along y, at y ±(5 to 9), glued on the body top at x = ±6, with running holes for the pins at z 168. They stand clear of the T-cap (y ±3) by 2 mm.
   - The wing underside is e = 3 below the pin. The T-cap ends push it at a = 11, outboard of the hinge.
-- **Pins:** 1.75 mm PLA filament, cut to length, a press fit in the levers and a running fit in the body (assumption; the coupon tests it).
-- **Coupon:** the existing rows, plus four pin holes at Ø1.9, 2.0, 2.1 and 2.2 mm, and a 6.4 mm gap slot.
+- **Pins:** 1.75 mm PLA filament, cut to length, running in Ø2.0 + 2c holes. Lever pins are glued into the lever with a drop of cyanoacrylate and trapped in the blind body holes. Wing pins are glued into the knuckles; the knuckles sit outboard of the brackets, so the pin cannot walk out along y. The running fit is an assumption; the coupon tests it.
+- **Coupon:** the existing rows, plus four pin holes at Ø1.9, 2.0, 2.1 and 2.2 mm, and a 7.0 mm gap slot.
 
 **Assembly order (staged):**
 1. Print the coupon.
