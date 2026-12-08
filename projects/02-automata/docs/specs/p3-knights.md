@@ -47,11 +47,13 @@ Morgan asked for the link check on the joints form (2026-11-30), which overrides
 - **Check:** `tests/linkage.test.ts`, which must fail before S1. Hand values:
   - Lever angles of −7.1° and +7.1° with b = 50 mm give a line travel of 12.36 mm (50 × (sin 7.1° + sin 7.1°)), within 0.01 mm. Using the arc (12.39 mm) must fail this test.
   - That travel with a target swing of 80° gives a horn radius of 8.85 mm, within 0.01 mm, and is not flagged.
-  - b = 50 mm and a target of 15° with that travel gives 47.2 mm and is flagged; b = 10 mm gives 9.4 mm and is not.
+  - b = 50 mm and a target of 15° with that travel gives 47.21 mm and is flagged; b = 10 mm gives 9.44 mm and is not (both within 0.01 mm).
+  - With no target swing (a slide), it returns the travel only, with no horn radius, and is not flagged.
   - A parallelogram (ground 50, crank 20, coupler 50, rocker 20 mm) on the open branch gives output = input at inputs 30°, 90° and 150°, and a transmission angle of 90° at an input of 90°.
   - Crank 30, coupler 10, rocker 10, ground 60 mm reports every input as unable to close.
-  - The band 40° to 140° flags 39.9° and 140.1° and passes 40° and 140°. The default band is 40° to 140°.
-  - An output target 3° off passes; 3.1° off is flagged.
+  - On that parallelogram the transmission angle equals the input angle, so inputs 39.9° and 140.1° are flagged and 40° and 140° pass. The default band is 40° to 140°.
+  - On that parallelogram, a target of input + 3° passes and input + 3.1° is flagged.
+  - The 14 cams in `designs/p3.json` run through `leverMotion` and `lineJoint` reproduce the rocker table in Design: cam lift, rocker swing and line travel within 0.05 mm or 0.05°, horn radius within 0.05 mm, worst pressure angle 28.0° ± 0.05°, largest contact angle 8.7° ± 0.05°.
 
 ### J2 Red test knight files (S2)
 
@@ -61,7 +63,7 @@ Morgan asked for the link check on the joints form (2026-11-30), which overrides
   - writes the red test rig in `pieces/p3/print/` as watertight STLs: the 8 red cams, a printed D-shaft 130 mm long with a crank handle (the dragon's shaft pattern), 8 rods, 8 rockers, a test frame that holds the shaft, rod guides, rocker pivot bar and pulley rail for z −112 to −16 mm, pulleys, the red knight's body parts, horns, spindle and drum, and a stage section 120 x 120 mm;
   - prints a cam table, a rocker table, a joint table (b, line travel, horn radius, swing) and a linked-bar table;
   - exits with code 1 if any cam, rocker, line or link check fails.
-- **Check:** `tests/p3.test.ts`, which must fail before S2. It calls the exported `buildP3(design, { knight: 'red' })` and asserts: every STL is watertight; every check passes; the joint table matches the rocker table in Design within 0.1 mm and 0.1 mm of horn radius; blueKneel's rise starts before blueBody's last return starts and ends before it ends (kneel, then fall; 260° to 285° against 280° to 315°); and a design with one cam changed to rise 40 mm in 20° returns failed checks, and the CLI exits 1 on it.
+- **Check:** `tests/p3.test.ts`, which must fail before S2. It calls the exported `buildP3(design, { knight: 'red' })` and asserts: every STL is watertight; every check passes; the joint table matches the rocker table in Design within 0.1 mm and 0.1 mm of horn radius; blueKneel's rise starts before blueBody's last return starts and ends before it ends (kneel, then fall; 260° to 285° against 280° to 315°); and a design with redVisor's first rise changed to R(P,5,4) (net lift still 0) returns a failed pressure-angle check, and `node scripts/p3.ts --design <that file>` exits 1. `buildP3` catches `DiagramError` and `RangeError` from camwright and reports them as failed checks; it never throws.
 
 ### J3 Red test knight on the bench (after S2, Morgan)
 
@@ -107,9 +109,9 @@ x across the stage, y up, z along the shaft. The shaft is at y = 52 mm. The stag
 
 1. A cam on the shaft lifts a pin-tip rod in a guide.
 2. The rod's round top pushes a rocker lever from below. Pivot pin at x = 20 mm, y = 104.5 mm; rod contact at a = 20 mm; face offset 3 mm; rod top radius 3 mm; rod length from `centredRodLength`, so the rocker swings equally either side of level.
-3. The line is tied to the rocker at b = 50 mm from the pivot (b = 10 mm for redBody). It leaves straight down to a pulley under the line end, so line travel is b × (sin φmax − sin φmin), where φ is the rocker angle.
-4. From that pulley the line runs along a rail at x = 70 mm, y = 94.5 mm to the knight's z, then over a pulley up through the stage into the knight's hollow spindle, and up through the body to its horn.
-5. When the cam rises, the rocker end rises and pulls the line; the joint's band returns it.
+3. The line is tied to the rocker at b = 50 mm from the pivot (b = 10 mm for redBody). The line end is on the far side of the pivot from the rod (x = 70 mm), so it drops when the rod rises. The line leaves it straight up to a pulley at x = 70 mm, y = 112 mm, so line travel is b × (sin φ − sin φmin), where φ is `leverMotion`'s angle (positive when the rod side rises).
+4. From that pulley the line runs along a rail at x = 70 mm, y = 112 mm, under the stage, to the knight's z, then over a pulley up through the stage into the knight's hollow spindle, and up through the body to its horn.
+5. When the cam rises, the far end of the rocker drops and pulls the line; the joint's band returns it. The band's pull lifts the far end, which presses the rocker down on the rod, so the rod stays on its cam.
 6. Turntables: the turn line wraps a drum on the spindle. Red's step: the line pulls a lug under red's plinth, which slides 12.4 mm on the stage. Red's sideways swing: the line turns a bell crank at the shoulder, treated as a horn.
 
 ### Cams (from the 6th mock-up; all pass at 35 mm base circle with a 3 mm tip, worst pressure angle 28.0° on blueSword and blueKneel)
@@ -165,27 +167,27 @@ Cam lift is the cam's highest minus lowest point. The largest rocker contact ang
 
 ### Linked bars
 
-Each is a four-bar that copies an input joint's angle onto an output joint. Ground and coupler equal the distance between the two joints in the body; the input crank is 8 mm; the output crank is 8 mm divided by the ratio. S2 takes the joint distances from the knight parts it draws and must pass `fourBar` over the input's full swing with the output within 3° of ratio × input.
+A joint that follows another joint at ratio 1.0 uses a parallelogram four-bar: ground and coupler equal the distance between the two joints in the part that holds them, both cranks are 8 mm, and both cranks are mounted at 90° to the ground at the middle of the input's swing, so the transmission angle stays at 90° ± half the swing. It must pass `fourBar` over the input's full swing with the output within 3° of the input. Any other ratio uses a short line between two horns instead: ratio = input horn radius / output horn radius, and a negative ratio crosses the line in a figure of eight. The joint distances come from the knight parts the builder draws (red in S2, blue in S3).
 
-| Output joint | Input joint | Ratio |
-|---|---|---|
-| both knees (each knight) | hip | 1.0 (knee bends with the lean) |
-| head nod (each knight) | hip | −0.5 (head stays nearer level) |
-| shield elbow (each knight) | shield shoulder | 0.6 |
-| blue sword elbow | blue sword shoulder | 0.75 |
+| Output joint | Input joint | Ratio | Link |
+|---|---|---|---|
+| both knees (each knight) | hip | 1.0 (knee bends with the lean) | parallelogram |
+| head nod (each knight) | hip | −0.5 (head stays nearer level) | crossed line, horns 5 and 10 mm |
+| shield elbow (each knight) | shield shoulder | 0.6 | line, horns 6 and 10 mm |
+| blue sword elbow | blue sword shoulder | 0.75 | line, horns 6 and 8 mm |
 
 blue's knee line (blueKneel) drives the kneel directly; its linked knee bar then copies the hip only on top of it (assumption: a second horn on the knee shares the joint; S2 confirms it fits).
 
 ### New code (S1)
 
 - `core/linkage.ts`, exported from `core/index.ts`:
-  - `lineJoint(report: LeverReport, b: number, targetSwingDeg: number, hornBand?: [number, number])` returns `{ travelMm: number[], hornRadius: number, jointDeg: number[], swingDeg: number, ok: boolean }`. travelMm[i] = b × (sin φi − sin φmin), with φ from `report.angleDeg`; jointDeg[i] = travelMm[i] / hornRadius in degrees, so it starts at 0° at the rocker's lowest angle. `ok` is false when hornRadius is outside the band (inclusive), default [5, 15].
-  - `fourBar(link: { ground: number; crank: number; coupler: number; rocker: number }, inputDeg: number[], opts?: { band?: [number, number]; target?: (inputDeg: number) => number; toleranceDeg?: number })` returns `{ outputDeg: (number | null)[], transmissionDeg: (number | null)[], failing: number[], ok: boolean }`. Angles are measured from the ground line (input pivot to output pivot), anticlockwise, both cranks on the same side (the open branch). The transmission angle is the angle between coupler and output crank, in 0° to 180°. An input where the loop cannot close gives `null` and is failing. Band ends count as passing; a target error above the tolerance (default 3°) is failing.
+  - `lineJoint(report: LeverReport, b: number, targetSwingDeg: number | null, hornBand?: [number, number])` returns `{ travelMm: number[], hornRadius: number | null, jointDeg: number[] | null, swingDeg: number | null, ok: boolean }`. travelMm[i] = b × (sin φi − sin φmin), with φ from `report.angleDeg`. hornRadius = max(travelMm) / targetSwingDeg in radians. jointDeg[i] = travelMm[i] / hornRadius in degrees, starting at 0° at the rocker's lowest angle; swingDeg = max − min of jointDeg. `ok` is false when hornRadius is outside the band, ends included with a tolerance of 1e-9, default [5, 15]. A null target (a slide) gives null horn, joint and swing, and `ok` true.
+  - `fourBar(link: { ground: number; crank: number; coupler: number; rocker: number }, inputDeg: number[], opts?: { band?: [number, number]; target?: (inputDeg: number) => number; toleranceDeg?: number })` returns `{ outputDeg: (number | null)[], transmissionDeg: (number | null)[], failing: number[], ok: boolean }`. Angles are measured from the ground line (input pivot to output pivot), anticlockwise, both cranks on the same side (the open branch). The transmission angle is the angle between coupler and output crank, in 0° to 180°. An input where the loop cannot close gives `null` and is failing. The transmission angle is the interior angle at the coupler-to-output-crank joint, between the vectors from that joint to the coupler's other end and to the output pivot. Band ends count as passing and a target error of exactly the tolerance passes, both with a float tolerance of 1e-9; a target error above the tolerance (default 3°) is failing.
 
 ### Design file and script (S2)
 
-- `designs/p3.json`: `{ cams: { [name]: { phase, z, segments: Diagram segments as in designs/p1.json } }, rocker: { a, pivotY, faceOffset, topRadius }, lines: { [cam]: { b, joint, targetSwingDeg | slideMm } }, bars: [{ output, input, ratio, ground, crank, coupler, rocker }] }`. Bar lengths come from the knight parts S2 draws.
-- `camwright/scripts/p3.ts`: exports `buildP3(design, { knight: 'red' | 'blue' | 'both' })` returning the tables, files and check results; when run directly it writes files, prints tables and exits 1 on any failed check. `--knight red` selects the red set. `package.json` gains `"p3": "node scripts/p3.ts"`.
+- `designs/p3.json` (S1 creates it with `cams`, `camParams` and `rocker`; S2 adds `lines` and `links`): `{ camParams: { baseRadius: 35, tipRadius: 3, shaftY: 52 }, cams: [{ name, z, phaseDeg, diagram: { segments } }], rocker: { a: 20, pivotY: 104.5, faceOffset: 3, topRadius: 3 }, lines: { [cam]: { b, joint, targetSwingDeg | null } }, links: [{ output, input, ratio, type: 'parallelogram' | 'line', ... }] }`. Cams use the same shape as `designs/p1.json` (`phaseDeg` means cam angle = shaft angle − phaseDeg, as in `scripts/p1-parts.ts`), with the sway already expanded.
+- `camwright/scripts/p3.ts`: exports `buildP3(design, { knight: 'red' | 'blue' | 'both' })` returning the tables, files and check results; when run directly (`process.argv[1] === fileURLToPath(import.meta.url)`) it empties `pieces/p3/print/`, writes files, prints tables and exits 1 on any failed check. Flags: `--knight red|blue|both` (default both) and `--design <path>` (default `designs/p3.json`). `package.json` gains `"p3": "node scripts/p3.ts"`.
 
 ## Slices
 
@@ -193,7 +195,7 @@ blue's knee line (blueKneel) drives the kneel directly; its linked knee bar then
 
 - **Morgan tries:** nothing to print; the PR shows the test output with the hand values.
 - **Checks that fail now:** J1, `tests/linkage.test.ts`.
-- **Files:** `camwright/core/linkage.ts`: the two checks. `camwright/core/index.ts`: export. `camwright/tests/linkage.test.ts`: hand values, plus the 14 rows of the rocker table above run through `lineJoint` (real samples, VER-11). `CHARTER.md`: the charter change above. `docs/traceability.md`: FR-017 and FR-018 rows, verified by `tests/linkage.test.ts`. `docs/decisions/D-05-p3-drive.md`: pull lines versus rigid rods versus fewer joints, the tradeoffs in this spec, Status Accepted with the approval date.
+- **Files:** `camwright/core/linkage.ts`: the two checks. `camwright/core/index.ts`: export. `designs/p3.json`: the 14 cams, cam parameters and rocker. `camwright/tests/linkage.test.ts`: hand values, plus the 14 cams run through `leverMotion` and `lineJoint` (real samples, VER-11). `CHARTER.md`: the charter change above. `docs/traceability.md`: FR-017 and FR-018 rows, verified by `tests/linkage.test.ts`. `docs/decisions/D-05-p3-drive.md`: pull lines versus rigid rods versus fewer joints, the tradeoffs in this spec, Status Accepted with the approval date.
 - **Waits on:** Morgan's approval of this spec.
 
 ### S2 Red test knight
